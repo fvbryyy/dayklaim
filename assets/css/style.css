@@ -19,6 +19,8 @@
   --font-judul: 'Anton', sans-serif;
   --font-subjudul: 'Plus Jakarta Sans', sans-serif;
   --font-teks: 'Inter', sans-serif;
+  /* Lebar isi maksimum: latar section selebar layar, isinya di tengah selebar ini */
+  --lebar-isi: 1200px;
 }
 
 * {
@@ -30,12 +32,15 @@
 body {
   background: #fff;
   font-family: var(--font-teks);
+  /* cegah scroll menyamping dari marquee/elemen absolut */
+  overflow-x: clip;
 }
 
+/* Pembungkus halaman: selebar layar penuh.
+   Latar tiap section membentang sampai tepi layar,
+   isinya dibatasi container tengah (lihat blok "lebar penuh" di bawah). */
 .page {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
   background: #fff;
   position: relative;
 }
@@ -1197,6 +1202,35 @@ button {
 
 .faqitem .a[hidden] {
   display: none;
+}
+
+/* ===== lebar penuh: latar section selebar layar, isi di tengah =====
+   Di layar lebih lebar dari desain (1200px), padding samping section
+   membesar otomatis supaya isi tetap selebar desain dan di tengah,
+   sedangkan latarnya (hero gelap, marquee, galeri, footer, dll)
+   membentang sampai tepi layar — tidak ada margin putih di pinggir. */
+.hero-in, .prod2, .stats, .why2, .gal2, .cara2, .prodsec, .faq2,
+.kon2, .foot, .band, .sec, .frmsec, .notawrap {
+  padding-inline: max(60px, calc((100% - var(--lebar-isi)) / 2 + 60px));
+}
+
+/* tulisan samar di band header ikut rata container tengah */
+.band .band-tag {
+  right: max(60px, calc((100% - var(--lebar-isi)) / 2 + 60px));
+}
+
+/* hero proporsional di layar lebar: foto dan judul membesar halus,
+   tidak gepeng dan tidak menabrak teks */
+.hero-img, .hero-blend {
+  width: clamp(560px, 46vw, 780px);
+}
+
+.h-line1 {
+  font-size: clamp(56px, 5.6vw, 80px);
+}
+
+.h-dayklaim {
+  font-size: clamp(120px, 13.2vw, 190px);
 }
 
 @media (max-width:1100px) {

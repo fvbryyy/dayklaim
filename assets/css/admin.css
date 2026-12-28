@@ -29,12 +29,15 @@
 body {
   background: #fff;
   font-family: var(--font-teks);
+  /* cegah scroll menyamping */
+  overflow-x: clip;
 }
 
+/* Pembungkus panel admin: selebar layar penuh.
+   Sidebar nempel tepi kiri, area utama membentang sampai tepi kanan,
+   isi konten dibatasi container tengah di .content. */
 .page {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
   background: #fff;
   position: relative;
 }
@@ -226,6 +229,8 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 36px;
+  /* teks topbar rata container tengah di layar lebar */
+  padding-inline: max(36px, calc((100% - 1280px) / 2 + 36px));
 }
 
 .topbar .t1 {
@@ -243,6 +248,10 @@ body {
 
 .content {
   padding: 36px;
+  /* isi admin di tengah, tidak melebar tanpa batas di layar besar */
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .ctitle {
