@@ -4459,3 +4459,13 @@ body {
   .hero-cta { margin-top: 18px; gap: 16px; }
   .slogan { margin-top: 10px; }
 }
+
+@media (max-width: 768px) {
+  .hero-in { padding-left: 0; }
+  .btn-cta {
+    padding: 12px 20px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+  .hero-link { font-size: 15px; }
+}
