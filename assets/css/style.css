@@ -2363,3 +2363,81 @@ nav a.active:hover {
     margin-top: 22px;
   }
 }
+
+/* ===== Adopsi longgar: strip promo, WA melayang, statistik hidup ===== */
+.strip-promo {
+  background: var(--merah);
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-subjudul);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding: 8px 0;
+}
+.strip-promo-track {
+  display: inline-flex;
+  animation: marquee-jalan 22s linear infinite;
+}
+.strip-promo-track > span {
+  padding-right: 8px;
+}
+.strip-promo b {
+  margin: 0 14px;
+  opacity: .65;
+}
+.strip-promo:hover .strip-promo-track {
+  animation-play-state: paused;
+}
+.wa-melayang {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #22c15e;
+  color: #fff;
+  font-family: var(--font-subjudul);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.wa-melayang:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 34px rgba(0,0,0,.32);
+}
+.stat .num {
+  font-family: var(--font-judul);
+  font-size: clamp(44px, 5vw, 64px);
+  letter-spacing: 1px;
+  color: var(--gelap);
+}
+.stat:nth-child(odd) .num {
+  color: var(--merah);
+}
+.whycard h3 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+.whyic {
+  font-family: var(--font-judul);
+  letter-spacing: 1px;
+}
+@media (max-width: 768px) {
+  .wa-melayang {
+    right: 14px;
+    bottom: 14px;
+    padding: 11px 15px 11px 12px;
+  }
+  .strip-promo {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+}

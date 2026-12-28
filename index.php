@@ -16,9 +16,9 @@ $statistik = [
     ['12', 'pcs min. order'],
 ];
 $keunggulan = [
-    ['Rp', 'Harga Menyesuaikan', 'Pilih produk, bahan, dan jumlah &mdash; harga menyesuaikan kebutuhan Anda.', false],
-    ['%', 'DP 50%', 'Produksi dimulai setelah detail pesanan disepakati dan DP diterima.', false],
-    ['&#10003;', 'Lacak via E-Nota', 'Cek status pesanan kapan saja lewat tautan e-nota, tanpa perlu tanya-tanya.', true],
+    ['01', 'Produksi Langsung di Workshop Sendiri', 'Pesanan dikerjakan langsung oleh tim Dayklaim di Bantul, tanpa perantara &mdash; harga menyesuaikan produk, bahan, dan jumlah.', false],
+    ['02', 'Minimal Order 12 Pcs', 'Mulai dari 12 pcs per desain, cocok untuk komunitas, sekolah, sampai instansi. DP 50%, sisanya saat ambil/kirim.', false],
+    ['03', 'Pantau Status via E-Nota', 'Setiap pesanan dapat tautan e-nota: cek status produksi kapan saja tanpa login dan tanpa perlu tanya-tanya.', true],
 ];
 $langkahPesan = [
     'Pilih produk',
