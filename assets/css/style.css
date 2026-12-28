@@ -4274,3 +4274,16 @@ body {
     max-height: 86svh;
   }
 }
+
+@media (max-width: 768px) {
+  .prod-grid, .gal-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+  .ptile {
+    height: 118px !important;
+  }
+  .prod2 h2 {
+    font-size: 24px;
+  }
+}
