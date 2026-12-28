@@ -4469,3 +4469,10 @@ body {
   }
   .hero-link { font-size: 15px; }
 }
+
+@media (max-width: 768px) {
+  .hero-in { text-align: center; }
+  .h-line1, .h-dayklaim { text-align: center; }
+  .slogan { justify-content: center; }
+  .hero-cta { justify-content: center; }
+}
