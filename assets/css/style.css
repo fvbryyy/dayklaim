@@ -3448,3 +3448,15 @@ body {
 .h-line1 {
   font-size: clamp(40px, 4.4vw, 60px);
 }
+
+/* Strip putih bawah marquee: section langsung menyambung */
+.marquee {
+  margin-bottom: 0;
+}
+.prod2 {
+  background: #fff;
+  padding-top: 44px;
+}
+.page {
+  background: #fff;
+}
