@@ -3522,3 +3522,7 @@ body {
 .hero {
   min-height: calc(100svh - 18px);
 }
+
+.hero {
+  min-height: calc(100svh - 6px);
+}
