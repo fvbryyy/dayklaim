@@ -3674,3 +3674,31 @@ body {
 .nav-menu a.active::after {
   transform: scaleX(0);
 }
+
+/* ===== Cara pesan: terang, nomor merah besar ===== */
+.step2 {
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-top: 4px solid var(--gelap);
+  border-radius: 6px;
+  padding: 26px 24px 30px;
+  min-height: 0;
+}
+.step2 .n {
+  color: var(--merah);
+  font-size: 54px;
+}
+.step2 .t {
+  color: var(--gelap);
+  font-size: 19px;
+  margin-top: 14px;
+}
+.step2:last-child {
+  background: var(--merah);
+  border-color: var(--merah);
+  border-top-color: var(--merah);
+}
+.step2:last-child .n,
+.step2:last-child .t {
+  color: #fff;
+}
