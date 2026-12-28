@@ -3750,3 +3750,7 @@ body {
 .marquee-track {
   animation-duration: 70s;
 }
+
+.hero {
+  min-height: calc(100svh - 16px);
+}
