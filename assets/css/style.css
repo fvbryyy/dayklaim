@@ -3798,3 +3798,8 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Hilangkan garis merah liar di Cara pesan */
+.step2::after {
+  content: none;
+}
