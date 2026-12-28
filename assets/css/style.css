@@ -2626,3 +2626,15 @@ nav a.active:hover {
 .stat:nth-child(odd) .num {
   color: var(--gelap);
 }
+
+/* ===== Statistik: rata tengah, angka merah ===== */
+.stat {
+  text-align: center;
+}
+.stat .num,
+.stat:nth-child(odd) .num {
+  color: var(--merah);
+}
+.stat .lab {
+  text-align: center;
+}

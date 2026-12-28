@@ -45,11 +45,21 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const pengamat = new IntersectionObserver((entri) => {
     entri.forEach((e) => {
-      if (e.isIntersecting) {
+      if (e.isIntersecting && !e.target.dataset.tickerJalan) {
+        e.target.dataset.tickerJalan = '1';
         jalankan(e.target);
         pengamat.unobserve(e.target);
       }
     });
-  }, { threshold: 0.4 });
+  }, { threshold: 0.15 });
   angka.forEach((el) => pengamat.observe(el));
+  setTimeout(() => {
+    angka.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && !el.dataset.tickerJalan) {
+        el.dataset.tickerJalan = '1';
+        jalankan(el);
+      }
+    });
+  }, 600);
 });
