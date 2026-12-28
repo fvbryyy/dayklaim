@@ -4476,3 +4476,15 @@ body {
   .slogan { justify-content: center; }
   .hero-cta { justify-content: center; }
 }
+
+@media (max-width: 768px) {
+  .h-line1 {
+    letter-spacing: .14em;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .h-dayklaim {
+    line-height: .95;
+    letter-spacing: .01em;
+  }
+}
