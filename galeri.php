@@ -68,7 +68,6 @@ require __DIR__ . '/templates/header.php';
 <!-- ===== Galeri produksi ===== -->
 <section class="sec">
   <div class="sec-head">
-    <h2>Galeri</h2>
   </div>
 
   <!-- Filter kategori -->

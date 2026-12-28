@@ -45,7 +45,6 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Katalog produk ===== -->
 <section class="sec">
-  <h2>Semua produk</h2>
 
   <?php if (!$daftarProduk): ?>
   <!-- Keadaan kosong: tabel produk belum ada isinya -->
