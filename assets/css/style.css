@@ -3508,3 +3508,8 @@ body {
 .hero {
   min-height: calc(100svh - 122px);
 }
+
+/* Teks berjalan turun lagi */
+.hero {
+  min-height: calc(100svh - 84px);
+}
