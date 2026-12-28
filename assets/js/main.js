@@ -152,3 +152,21 @@ document.addEventListener('DOMContentLoaded', () => {
   buatBaris('L', 'Pendek', 0);
   document.getElementById('tambahVarian').addEventListener('click', () => buatBaris('L', 'Pendek', 0));
 });
+
+// Animasi muncul halus saat section/kartu masuk layar.
+document.addEventListener('DOMContentLoaded', () => {
+  const target = document.querySelectorAll(
+    '.prod2, .stats, .why2, .gal2, .prodsec, .faq2, .cara2, .ptile, .whycard, .step2, .pcard, .gph'
+  );
+  if (!target.length || !('IntersectionObserver' in window)) return;
+  target.forEach((el) => el.classList.add('reveal'));
+  const pengamat = new IntersectionObserver((entri) => {
+    entri.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('tampil');
+        pengamat.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  target.forEach((el) => pengamat.observe(el));
+});
