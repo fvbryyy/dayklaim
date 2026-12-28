@@ -3190,3 +3190,34 @@ textarea:focus-visible {
   color: #0b3d20;
   box-shadow: 0 10px 24px rgba(37,211,102,.35);
 }
+
+/* ===== Layout hero lebih proporsional ===== */
+.hero {
+  min-height: 88vh;
+}
+.h-line1 {
+  font-size: clamp(42px, 4.6vw, 64px);
+  margin-top: 0;
+}
+.h-dayklaim {
+  font-size: clamp(92px, 10.5vw, 152px);
+  line-height: .95;
+}
+.slogan {
+  margin-top: 18px;
+}
+.cta-row {
+  margin-top: 30px;
+}
+.nav-menu a.active {
+  background: transparent;
+  border-radius: 0;
+}
+@media (max-width: 768px) {
+  .h-line1 {
+    font-size: 38px;
+  }
+  .h-dayklaim {
+    font-size: 76px;
+  }
+}
