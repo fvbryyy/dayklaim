@@ -47,3 +47,30 @@ function tautanWa(string $nomor, string $pesan): string
     if (str_starts_with($nomor, '0')) $nomor = '62' . substr($nomor, 1);
     return 'https://wa.me/' . $nomor . '?text=' . rawurlencode($pesan);
 }
+
+// --- Keamanan form (CSRF) ---
+// Taruh csrfField() di dalam setiap form admin (POST),
+// lalu panggil csrfCek() di awal proses simpan/hapus.
+function csrfToken(): string
+{
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function csrfField(): string
+{
+    return '<input type="hidden" name="csrf_token" value="' . e(csrfToken()) . '">';
+}
+
+function csrfCek(): void
+{
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    $token = $_POST['csrf_token'] ?? '';
+    if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+        http_response_code(403);
+        exit('Token keamanan tidak valid. Kembali dan coba lagi.');
+    }
+}
