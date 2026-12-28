@@ -3295,3 +3295,8 @@ body {
 .whycard.hot {
   border-top: 3px solid var(--merah);
 }
+
+/* Tombol katalog/pesan sejajar tepi kanan grid */
+.prod-aksi {
+  justify-content: flex-end;
+}
