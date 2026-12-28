@@ -3215,11 +3215,3 @@ textarea:focus-visible {
 body {
   background: var(--gelap);
 }
-
-/* Navbar scroll halus ke section Beranda */
-html {
-  scroll-behavior: smooth;
-}
-#produk, #galeri, #cara-pesan, #faq {
-  scroll-margin-top: 76px;
-}
