@@ -3596,3 +3596,11 @@ body {
   color: var(--gelap);
   text-shadow: none;
 }
+
+/* Navbar selalu hitam pekat di semua halaman */
+.navbar {
+  background: rgba(10,10,10,.96);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
