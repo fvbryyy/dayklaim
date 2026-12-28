@@ -4358,3 +4358,10 @@ body {
     padding-bottom: 20px;
   }
 }
+
+@media (max-width: 768px) {
+  .sec {
+    padding-top: 24px;
+    padding-bottom: 36px;
+  }
+}
