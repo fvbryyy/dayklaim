@@ -21,12 +21,12 @@ $keunggulan = [
     ['03', 'Pantau Status via E-Nota', 'Setiap pesanan dapat tautan e-nota: cek status produksi kapan saja tanpa login dan tanpa perlu tanya-tanya.', true],
 ];
 $langkahPesan = [
-    'Pilih produk',
-    'Isi form pemesanan',
-    'Bayar DP 50%',
-    'Produksi',
-    'Cek status di e-nota',
-    'Pelunasan &amp; ambil/kirim',
+    ['Pilih produk', 'Lihat katalog, tentukan jenis dan jumlah. Minimal order 12 pcs.'],
+    ['Isi form pemesanan', 'Isi data dan rincian ukuran. Langsung dapat tautan e-nota.'],
+    ['Bayar DP 50%', 'Konsultasi desain dan bahan di WhatsApp sampai fix, lalu DP 50%.'],
+    ['Produksi', 'Pesanan masuk antrean produksi setelah DP diterima.'],
+    ['Cek status di e-nota', 'Pantau status produksi kapan saja dari tautan e-nota, tanpa login.'],
+    ['Pelunasan &amp; ambil/kirim', 'Pelunasan saat pesanan diambil atau dikirim.'],
 ];
 // Foto produksi asli dari Drive (folder Aset > Produksi), file di
 // assets/img/produksi/. Labelnya masih umum, sesuaikan per foto
@@ -207,7 +207,8 @@ require __DIR__ . '/templates/header.php';
     <?php foreach ($langkahPesan as $i => $langkah): ?>
     <div class="step2">
       <span class="n"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-      <span class="t"><?= $langkah ?></span>
+      <span class="t"><?= $langkah[0] ?></span>
+      <span class="d"><?= $langkah[1] ?></span>
     </div>
     <?php endforeach; ?>
   </div>
