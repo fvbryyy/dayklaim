@@ -4191,3 +4191,31 @@ body {
     justify-content: flex-start;
   }
 }
+
+/* Paksa mobile hero nge-blend seperti desktop */
+@media (max-width: 768px) {
+  .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    min-height: calc(100svh - 16px) !important;
+    padding: 0 20px 48px !important;
+  }
+  .hero-img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    order: 0 !important;
+  }
+  .hero-blend {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .hero-in {
+    position: relative;
+    z-index: 2;
+  }
+}
