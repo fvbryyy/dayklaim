@@ -4349,3 +4349,12 @@ body {
     white-space: nowrap;
   }
 }
+
+@media (max-width: 768px) {
+  .gal2, .prod2 {
+    padding-top: 28px;
+  }
+  .band {
+    padding-bottom: 20px;
+  }
+}
