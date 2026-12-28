@@ -130,3 +130,20 @@ function sisaHari(?string $deadline): string
     if ($selisih === 0) return 'Hari ini';
     return $selisih . ' hari lagi';
 }
+
+// Foto katalog asli bawaan (assets/img/katalog/) berdasarkan nama produk.
+// Dipakai bila produk di database belum punya foto sendiri.
+// Kembalikan null bila belum ada foto aslinya (tampil tile tipografi).
+function fotoKatalogBawaan(?string $nama): ?string
+{
+    $peta = [
+        'kaos'   => '/assets/img/katalog/kaos.webp',
+        'kemeja' => '/assets/img/katalog/kemeja-corsa.webp',
+        'corsa'  => '/assets/img/katalog/kemeja-corsa.webp',
+        'polo'   => '/assets/img/katalog/polo.webp',
+        'jersey' => '/assets/img/katalog/jersey.webp',
+        'hoodie' => '/assets/img/katalog/hoodie.webp',
+        'jaket'  => '/assets/img/katalog/hoodie.webp',
+    ];
+    return $peta[strtolower(trim($nama ?? ''))] ?? null;
+}

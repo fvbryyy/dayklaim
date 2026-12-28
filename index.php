@@ -67,19 +67,19 @@ try {
     $produkBeranda = [];
     $galeriBeranda = [];
 }
-// Cadangan bila tabel masih kosong (foto placeholder desain v21).
+// Cadangan bila tabel masih kosong (foto katalog asli dari Drive).
 if (!$produkBeranda) {
     $produkBeranda = [
-        ['nama' => 'Kaos', 'foto' => 'assets/img/produk-kaos.webp'],
-        ['nama' => 'Kemeja', 'foto' => 'assets/img/produk-kemeja.webp'],
-        ['nama' => 'Jaket', 'foto' => 'assets/img/produk-jaket.webp'],
+        ['nama' => 'Kaos', 'foto' => 'assets/img/katalog/kaos.webp'],
+        ['nama' => 'Kemeja', 'foto' => 'assets/img/katalog/kemeja-corsa.webp'],
+        ['nama' => 'Jaket', 'foto' => 'assets/img/katalog/hoodie.webp'],
     ];
 }
 if (!$galeriBeranda) {
     $galeriBeranda = [
-        ['judul' => 'Kaos', 'foto' => 'assets/img/produk-kaos.webp'],
-        ['judul' => 'Kemeja', 'foto' => 'assets/img/produk-kemeja.webp'],
-        ['judul' => 'Jaket', 'foto' => 'assets/img/produk-jaket.webp'],
+        ['judul' => 'Kaos', 'foto' => 'assets/img/katalog/kaos.webp'],
+        ['judul' => 'Kemeja', 'foto' => 'assets/img/katalog/kemeja-corsa.webp'],
+        ['judul' => 'Hoodie', 'foto' => 'assets/img/katalog/hoodie.webp'],
     ];
 }
 
@@ -128,9 +128,10 @@ require __DIR__ . '/templates/header.php';
   <p class="sec-sub">Kaos, kemeja, dan jaket &mdash; harga menyesuaikan bahan dan jumlah.</p>
   <div class="prodgrid">
     <?php foreach ($produkBeranda as $i => $produk): ?>
-      <?php if (!empty($produk['foto'])): ?>
+      <?php $fotoProduk = $produk['foto'] ?: fotoKatalogBawaan($produk['nama']); ?>
+      <?php if (!empty($fotoProduk)): ?>
     <a class="ptile photo" href="<?= BASE_URL ?>/produk.php">
-      <img src="<?= e(urlFoto($produk['foto'], '/assets/img/produk-kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
+      <img src="<?= e(urlFoto($fotoProduk, '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
       <span><?= e(strtoupper($produk['nama'])) ?></span>
     </a>
       <?php else: ?>
@@ -169,7 +170,7 @@ require __DIR__ . '/templates/header.php';
   <div class="galgrid">
     <?php foreach ($galeriBeranda as $i => $foto): ?>
     <div class="gph<?= $i === 1 ? ' off' : '' ?>">
-      <img src="<?= e(urlFoto($foto['foto'], '/assets/img/produk-kaos.webp')) ?>" alt="<?= e($foto['judul']) ?>">
+      <img src="<?= e(urlFoto($foto['foto'], '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($foto['judul']) ?>">
       <span><?= e($foto['judul']) ?></span>
     </div>
     <?php endforeach; ?>

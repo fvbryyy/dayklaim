@@ -75,7 +75,7 @@ require __DIR__ . '/templates/header.php';
     <?php foreach ($daftarFoto as $i => $foto): ?>
     <div class="gph">
       <?php if (!empty($foto['foto'])): ?>
-      <img src="<?= e(urlFoto($foto['foto'], '/assets/img/produk-kaos.webp')) ?>" alt="<?= e($foto['judul']) ?>">
+      <img src="<?= e(urlFoto($foto['foto'], '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($foto['judul']) ?>">
       <?php else: ?>
       <div class="ty <?= kelasTile($i) ?>"><span><?= e(strtoupper($foto['judul'])) ?></span></div>
       <?php endif; ?>

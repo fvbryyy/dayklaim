@@ -2,8 +2,9 @@
 // ============================================================
 // Halaman Produk (publik) — Slot A
 // Katalog dari tabel produk (yang status_aktif = 1).
-// Produk tanpa foto ditampilkan sebagai tile tipografi
-// (Polo/Jersey/Corsa/Flag/Stiker di desain v21).
+// Produk tanpa foto sendiri memakai foto katalog asli bawaan
+// (assets/img/katalog/); yang belum ada fotonya (Flag/Stiker)
+// ditampilkan sebagai tile tipografi desain v21.
 // ============================================================
 require_once __DIR__ . '/app/config.php';
 require_once __DIR__ . '/app/functions.php';
@@ -51,9 +52,10 @@ require __DIR__ . '/templates/header.php';
   <div class="pgrid">
     <?php foreach ($daftarProduk as $i => $produk): ?>
     <div class="pcard">
-      <?php if (!empty($produk['foto'])): ?>
+      <?php $fotoProduk = $produk['foto'] ?: fotoKatalogBawaan($produk['nama']); ?>
+      <?php if (!empty($fotoProduk)): ?>
       <div class="ph">
-        <img src="<?= e(urlFoto($produk['foto'], '/assets/img/produk-kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
+        <img src="<?= e(urlFoto($fotoProduk, '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
       </div>
       <?php else: ?>
       <div class="ph ty <?= kelasTile($i) ?>">

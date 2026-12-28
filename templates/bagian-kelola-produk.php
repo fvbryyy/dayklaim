@@ -21,7 +21,7 @@
       <tr>
         <td>
           <?php if (!empty($produk['foto'])): ?>
-          <img class="thumb" src="<?= e(urlFoto($produk['foto'], '/assets/img/produk-kaos.webp')) ?>" alt="">
+          <img class="thumb" src="<?= e(urlFoto($produk['foto'], '/assets/img/katalog/kaos.webp')) ?>" alt="">
           <?php else: ?>
           <div class="thumb ty <?= kelasTile($i) ?>"><?= e(strtoupper(substr($produk['nama'], 0, 1))) ?></div>
           <?php endif; ?>
@@ -43,7 +43,7 @@
     <div class="ocard">
       <div class="phead">
         <?php if (!empty($produk['foto'])): ?>
-        <img class="thumb" src="<?= e(urlFoto($produk['foto'], '/assets/img/produk-kaos.webp')) ?>" alt="">
+        <img class="thumb" src="<?= e(urlFoto($produk['foto'], '/assets/img/katalog/kaos.webp')) ?>" alt="">
         <?php else: ?>
         <div class="thumb ty <?= kelasTile($i) ?>"><?= e(strtoupper(substr($produk['nama'], 0, 1))) ?></div>
         <?php endif; ?>
