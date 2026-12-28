@@ -4334,3 +4334,18 @@ body {
   .pcard h3 { font-size: 17px; }
   .pcard p { font-size: 13.5px; }
 }
+
+@media (max-width: 768px) {
+  .prod-aksi {
+    display: flex;
+    gap: 12px;
+  }
+  .btn-katalog, .btn-pesan {
+    flex: 1;
+    padding: 12px 10px;
+    font-size: 14.5px;
+    text-align: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
