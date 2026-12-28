@@ -1,0 +1,2 @@
+-- Contoh migrasi bernomor. File baru berikutnya: 002_...sql, 003_...sql, dst.
+-- Jangan edit schema.sql diam-diam; perubahan struktur dibuat sebagai file migrasi baru di folder ini.

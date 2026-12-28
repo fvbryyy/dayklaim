@@ -1,0 +1,7 @@
+# Hasil unggahan pengguna (kecuali penanda folder)
+assets/uploads/*
+!assets/uploads/.gitkeep
+!assets/uploads/.htaccess
+
+# Konfigurasi asli (password database) jangan ikut git
+app/config.php

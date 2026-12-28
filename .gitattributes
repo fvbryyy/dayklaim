@@ -1,0 +1,10 @@
+# Semua file teks disimpan dengan LF di repo, apa pun OS editor.
+* text=auto eol=lf
+
+# Gambar tetap binary, jangan dinormalisasi.
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
