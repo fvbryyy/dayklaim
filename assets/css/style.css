@@ -3311,3 +3311,8 @@ body {
 .pcard {
   border: 1px solid #e4e4e4;
 }
+
+/* Garis baris varian form halus */
+.varian-row, .ukuran-item {
+  border: 1px solid #e4e4e4;
+}
