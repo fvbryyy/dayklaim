@@ -3669,3 +3669,8 @@ body {
   border-color: var(--merah);
   color: #fff;
 }
+
+/* Garis menu aktif juga dihilangkan */
+.nav-menu a.active::after {
+  transform: scaleX(0);
+}
