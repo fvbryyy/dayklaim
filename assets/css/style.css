@@ -3643,3 +3643,15 @@ body {
   background: transparent;
   color: #fff;
 }
+
+/* Hover menu kalem: cukup warna, garis hanya menu aktif */
+.nav-menu a:hover::after {
+  transform: scaleX(0);
+}
+.nav-menu a.active::after {
+  transform: scaleX(1);
+}
+.btn-chat-nav:hover {
+  background: #c40012;
+  border-color: #c40012;
+}
