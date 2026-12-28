@@ -120,7 +120,6 @@ require __DIR__ . '/templates/header.php';
 <section class="prod2">
   <div class="sec-head">
     <h2>Custom Produk di Dayklaim</h2>
-    <a class="sec-link" href="<?= BASE_URL ?>/produk.php">Lihat Katalog &rarr;</a>
   </div>
   <div class="prodgrid">
     <?php foreach ($produkBeranda as $i => $produk): ?>
@@ -138,9 +137,6 @@ require __DIR__ . '/templates/header.php';
     </a>
       <?php endif; ?>
     <?php endforeach; ?>
-    <a class="ptile more" href="<?= BASE_URL ?>/produk.php">
-      <span>Lihat<br>Katalog &rarr;</span>
-    </a>
   </div>
   <div class="prod-aksi">
     <a class="btn-katalog" href="<?= BASE_URL ?>/produk.php">Lihat Katalog</a>

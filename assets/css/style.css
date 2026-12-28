@@ -2688,3 +2688,19 @@ nav a.active:hover {
 .btn-pesan:hover {
   transform: translateY(-2px);
 }
+
+/* ===== Custom produk: gambar lebih besar, 3 kolom ===== */
+.prodgrid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.ptile {
+  height: 300px;
+}
+@media (max-width: 768px) {
+  .prodgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ptile {
+    height: 210px;
+  }
+}
