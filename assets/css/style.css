@@ -4294,3 +4294,14 @@ body {
     padding-bottom: 0 !important;
   }
 }
+
+/* HP: semua lebih kecil */
+@media (max-width: 768px) {
+  .h-line1 { font-size: 20px; }
+  .h-dayklaim { font-size: clamp(40px, 12.5vw, 54px); }
+  .slogan .txt { font-size: 19px; }
+  .btn-cta { padding: 11px 18px; font-size: 14px; }
+  .prod2 h2, .why2 h2, .gal2 h2, .prodsec h2, .faq2 h2, .cara2 h2 { font-size: 22px; }
+  .ptile { height: 104px !important; }
+  .marquee { font-size: 12px; }
+}
