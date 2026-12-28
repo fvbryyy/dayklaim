@@ -2995,3 +2995,37 @@ nav a.active:hover {
     justify-content: flex-start;
   }
 }
+
+/* ===== Polesan profesional: ritme section dan tipografi seragam ===== */
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--merah);
+  color: #fff;
+}
+.prod2, .why2, .gal2, .prodsec, .faq2, .cara2 {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+.prod2 h2, .why2 h2, .gal2 h2, .prodsec h2, .faq2 h2, .cara2 h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -.5px;
+  line-height: 1.12;
+  margin: 0;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(227,0,22,.45);
+  outline-offset: 2px;
+}
+@media (max-width: 768px) {
+  .prod2, .why2, .gal2, .prodsec, .faq2, .cara2 {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
