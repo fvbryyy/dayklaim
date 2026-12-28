@@ -2726,3 +2726,9 @@ nav a.active:hover {
 .whyic {
   transform: none;
 }
+
+/* Nomor langkah Cara pesan: putih */
+.step2 .n,
+.step2:last-child .n {
+  color: #fff;
+}
