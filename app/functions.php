@@ -74,3 +74,59 @@ function csrfCek(): void
         exit('Token keamanan tidak valid. Kembali dan coba lagi.');
     }
 }
+
+// URL foto produk/galeri: kolom foto berisi nama file di assets/uploads/,
+// atau path relatif dari root web. Kosong -> pakai gambar cadangan.
+function urlFoto(?string $foto, string $cadangan): string
+{
+    if (!$foto) return BASE_URL . $cadangan;
+    if (str_contains($foto, '/')) return BASE_URL . '/' . ltrim($foto, '/');
+    return BASE_URL . '/assets/uploads/' . $foto;
+}
+
+// Kelas warna tile tipografi (Polo/Jersey/Corsa/Flag/Stiker) bergiliran.
+function kelasTile(int $i): string
+{
+    return ['dark', 'red', 'light'][$i % 3];
+}
+
+// Nomor pesanan untuk ditampilkan, mis. #DK-2026-041.
+function noPesanan(array $pesanan): string
+{
+    $tahun = date('Y', strtotime($pesanan['tanggal_pesan'] ?? 'now'));
+    return '#DK-' . $tahun . '-' . str_pad((string) $pesanan['id'], 3, '0', STR_PAD_LEFT);
+}
+
+// Kelas pill status pesanan di panel admin.
+function pillStatus(string $status): string
+{
+    return [
+        'baru'         => 'line',
+        'dikonfirmasi' => 'line',
+        'diproduksi'   => 'red',
+        'selesai'      => 'dark',
+        'diambil'      => 'dark',
+    ][$status] ?? 'line';
+}
+
+// Label + kelas pill pembayaran dari total, uang muka, dan sisa.
+function pillBayar(array $pesanan): array
+{
+    if ((int) $pesanan['total_harga'] > 0 && (int) $pesanan['sisa_bayar'] <= 0) {
+        return ['Lunas', 'dark'];
+    }
+    if ((int) $pesanan['uang_muka'] > 0) {
+        return ['DP 50%', 'line'];
+    }
+    return ['Belum Bayar', 'line'];
+}
+
+// Keterangan sisa hari menuju deadline, mis. "2 hari lagi" / "Hari ini".
+function sisaHari(?string $deadline): string
+{
+    if (!$deadline) return '';
+    $selisih = (int) floor((strtotime($deadline) - strtotime(date('Y-m-d'))) / 86400);
+    if ($selisih < 0) return 'Lewat ' . abs($selisih) . ' hari';
+    if ($selisih === 0) return 'Hari ini';
+    return $selisih . ' hari lagi';
+}
