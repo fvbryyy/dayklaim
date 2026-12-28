@@ -3248,3 +3248,34 @@ body {
 .gph:hover img, .pcard:hover img, .ptile.photo:hover img {
   transform: none;
 }
+
+/* ===== Identitas original Dayklaim: judul Anton, blok merah, label produksi ===== */
+.prod2 h2, .why2 h2, .gal2 h2, .prodsec h2, .faq2 h2, .cara2 h2 {
+  font-family: var(--font-judul);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.prod2 h2::before, .why2 h2::before, .gal2 h2::before,
+.prodsec h2::before, .faq2 h2::before, .cara2 h2::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: var(--merah);
+  margin-right: 14px;
+}
+.foot::before {
+  content: "DAYKLAIM";
+  display: block;
+  font-family: var(--font-judul);
+  font-size: clamp(64px, 11vw, 150px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.16);
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+.ptile span, .pcard h3 {
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
