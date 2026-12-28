@@ -4488,3 +4488,10 @@ body {
     letter-spacing: .01em;
   }
 }
+
+@media (max-width: 768px) {
+  .hero-in { text-align: left; }
+  .h-line1, .h-dayklaim { text-align: left; }
+  .slogan { justify-content: flex-start; }
+  .hero-cta { justify-content: flex-start; }
+}
