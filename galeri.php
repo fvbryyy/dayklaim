@@ -35,7 +35,24 @@ try {
     $daftarFoto = $stmt->fetchAll();
 } catch (PDOException $e) {
     $daftarKategori = [];
-    $daftarFoto = []; // database belum diimpor -> tampilkan keadaan kosong
+    $daftarFoto = []; // database belum diimpor -> pakai foto bawaan
+}
+
+// Foto bawaan bila tabel galeri masih kosong: dokumentasi produksi
+// asli (assets/img/produksi/). Begitu admin mengisi tabel galeri,
+// data database yang tampil.
+if (!$daftarFoto && !$daftarKategori) {
+    $daftarKategori = ['Kaos'];
+    for ($i = 1; $i <= 9; $i++) {
+        $daftarFoto[] = [
+            'judul' => 'Dokumentasi produksi',
+            'kategori' => 'Kaos',
+            'foto' => "assets/img/produksi/produksi-$i.webp",
+        ];
+    }
+    if ($kategoriTerpilih !== '' && $kategoriTerpilih !== 'Kaos') {
+        $daftarFoto = [];
+    }
 }
 
 $judulHalaman = 'Galeri';

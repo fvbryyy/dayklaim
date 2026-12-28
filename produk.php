@@ -21,7 +21,23 @@ try {
     $stmt->execute();
     $daftarProduk = $stmt->fetchAll();
 } catch (PDOException $e) {
-    $daftarProduk = []; // database belum diimpor -> tampilkan keadaan kosong
+    $daftarProduk = []; // database belum diimpor -> pakai katalog bawaan
+}
+
+// Katalog bawaan bila tabel produk masih kosong, supaya halaman
+// tetap menampilkan delapan produk desain v21 dengan foto katalog
+// asli. Begitu admin mengisi tabel produk, data database yang tampil.
+if (!$daftarProduk) {
+    $daftarProduk = [
+        ['nama' => 'Kaos',   'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+        ['nama' => 'Kemeja', 'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+        ['nama' => 'Jaket',  'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+        ['nama' => 'Polo',   'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+        ['nama' => 'Jersey', 'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+        ['nama' => 'Corsa',  'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+        ['nama' => 'Flag',   'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+        ['nama' => 'Stiker', 'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''],
+    ];
 }
 
 $judulHalaman = 'Produk';

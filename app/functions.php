@@ -145,5 +145,10 @@ function fotoKatalogBawaan(?string $nama): ?string
         'hoodie' => '/assets/img/katalog/hoodie.webp',
         'jaket'  => '/assets/img/katalog/hoodie.webp',
     ];
-    return $peta[strtolower(trim($nama ?? ''))] ?? null;
+    // Cocokkan kata kunci di nama produk, mis. "Kaos Cotton Combed 30s".
+    $namaKecil = strtolower(trim($nama ?? ''));
+    foreach ($peta as $kata => $foto) {
+        if (str_contains($namaKecil, $kata)) return $foto;
+    }
+    return null;
 }
