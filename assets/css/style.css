@@ -3918,3 +3918,54 @@ body {
     font-size: 17px;
   }
 }
+
+/* ===== Layout mobile dirapikan ===== */
+@media (max-width: 768px) {
+  .prod2, .stats, .why2, .gal2, .prodsec, .faq2, .cara2 {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  .prod2 h2, .why2 h2, .gal2 h2, .prodsec h2, .faq2 h2, .cara2 h2 {
+    font-size: 30px;
+    margin-bottom: 22px;
+  }
+  .ptile {
+    height: 190px;
+  }
+  .ptile span {
+    font-size: 17px;
+  }
+  .prod-aksi {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-katalog, .btn-pesan {
+    text-align: center;
+    justify-content: center;
+  }
+  .whycard {
+    padding: 20px;
+  }
+  .gph {
+    height: 170px;
+  }
+  .foot {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .foot-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .frmcard {
+    padding: 22px 18px;
+  }
+  .fld-row {
+    grid-template-columns: 1fr;
+  }
+  .varian-row {
+    flex-wrap: wrap;
+  }
+}
