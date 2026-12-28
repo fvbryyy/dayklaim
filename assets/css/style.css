@@ -4265,3 +4265,12 @@ body {
     object-position: center 30%;
   }
 }
+
+/* HP: hero proporsional mengikuti lebar layar */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 0 !important;
+    aspect-ratio: 4 / 5;
+    max-height: 86svh;
+  }
+}
