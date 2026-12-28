@@ -3300,3 +3300,9 @@ body {
 .prod-aksi {
   justify-content: flex-end;
 }
+
+/* Blok merah sebelum judul section dihilangkan */
+.prod2 h2::before, .why2 h2::before, .gal2 h2::before,
+.prodsec h2::before, .faq2 h2::before, .cara2 h2::before {
+  content: none;
+}
