@@ -22,3 +22,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Ticker statistik Beranda: angka menghitung naik saat terlihat.
+document.addEventListener('DOMContentLoaded', () => {
+  const angka = document.querySelectorAll('.stat .num');
+  if (!angka.length) return;
+  const format = (n) => n.toLocaleString('id-ID');
+  const jalankan = (el) => {
+    const teks = el.textContent.trim();
+    const awalan = teks.startsWith('±') ? '±' : '';
+    const target = parseInt(teks.replace(/[^0-9]/g, ''), 10);
+    if (!target) return;
+    const mulai = performance.now();
+    const durasi = 1400;
+    const langkah = (sekarang) => {
+      const p = Math.min((sekarang - mulai) / durasi, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = awalan + format(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(langkah);
+    };
+    requestAnimationFrame(langkah);
+  };
+  const pengamat = new IntersectionObserver((entri) => {
+    entri.forEach((e) => {
+      if (e.isIntersecting) {
+        jalankan(e.target);
+        pengamat.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  angka.forEach((el) => pengamat.observe(el));
+});
