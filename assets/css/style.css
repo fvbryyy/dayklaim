@@ -3538,3 +3538,14 @@ body {
 .nav-menu a:hover {
   color: #fff;
 }
+
+/* Navbar nempel saat scroll */
+.navbar {
+  position: fixed;
+}
+body {
+  padding-top: 0;
+}
+.band {
+  padding-top: 128px;
+}
