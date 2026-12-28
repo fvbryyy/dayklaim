@@ -3820,3 +3820,9 @@ body {
   border: 1px solid #e4e4e4;
   border-top: 3px solid var(--merah);
 }
+
+/* Background hero kiri lebih hitam */
+.hero-blend {
+  background: linear-gradient(90deg, rgba(5,5,5,.94) 0%, rgba(5,5,5,.72) 42%, rgba(5,5,5,.22) 100%),
+              linear-gradient(0deg, rgba(5,5,5,.72) 0%, transparent 50%);
+}
