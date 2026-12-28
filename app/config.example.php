@@ -6,9 +6,12 @@ define('DB_USER', 'root');
 define('DB_PASS', '');
 
 // Alamat dasar website, TANPA garis miring di akhir.
-// Lokal : http://localhost/website-dayklaim
-// Online: https://dayklaim.my.id
-define('BASE_URL', 'http://localhost/website-dayklaim');
+// Otomatis mengikuti alamat yang dibuka (localhost / IP Wi-Fi / domain),
+// jadi CSS tetap muncul saat dibuka dari HP lewat IP laptop.
+$protokol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$folder = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+$folder = preg_replace('#/admin$#', '', $folder);
+define('BASE_URL', $protokol . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $folder);
 
 // Nomor WhatsApp admin (format internasional tanpa +, mis. 62812xxxxxxx)
 define('WA_ADMIN', '628xxxxxxxxxx');
