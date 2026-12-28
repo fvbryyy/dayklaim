@@ -3284,3 +3284,14 @@ body {
 .foot::before {
   content: none;
 }
+
+/* Garis kartu lebih halus */
+.whycard, .pcard, .ukuran-item, .varian-row {
+  border: 1px solid var(--garis);
+}
+.whycard {
+  border-top: 3px solid var(--gelap);
+}
+.whycard.hot {
+  border-top: 3px solid var(--merah);
+}
