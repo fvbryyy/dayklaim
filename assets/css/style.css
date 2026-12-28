@@ -4287,3 +4287,10 @@ body {
     font-size: 24px;
   }
 }
+
+@media (max-width: 768px) {
+  .hero {
+    justify-content: center !important;
+    padding-bottom: 0 !important;
+  }
+}
