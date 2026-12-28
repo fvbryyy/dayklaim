@@ -3702,3 +3702,7 @@ body {
 .step2:last-child .t {
   color: #fff;
 }
+
+.hero {
+  min-height: calc(100svh - 28px);
+}
