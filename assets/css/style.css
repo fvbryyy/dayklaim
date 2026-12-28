@@ -4533,3 +4533,10 @@ body {
 @media (max-width: 768px) {
   .hero { padding-bottom: 46px !important; }
 }
+
+@media (max-width: 768px) {
+  .hero-cta a {
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+}
