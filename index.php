@@ -107,7 +107,7 @@ require __DIR__ . '/templates/header.php';
 </div>
 
 <!-- ===== Custom produk (data dari tabel produk) ===== -->
-<section class="prod2">
+<section class="prod2" id="produk">
   <div class="sec-head">
     <h2>Custom Produk di Dayklaim</h2>
   </div>
@@ -159,7 +159,7 @@ require __DIR__ . '/templates/header.php';
 </section>
 
 <!-- ===== Galeri (data dari tabel galeri) ===== -->
-<section class="gal2">
+<section class="gal2" id="galeri">
   <h2>Galeri</h2>
   <div class="galgrid">
     <?php foreach ($galeriBeranda as $i => $foto): ?>
