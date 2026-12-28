@@ -3655,3 +3655,17 @@ body {
   background: #c40012;
   border-color: #c40012;
 }
+
+/* Hover navbar dihilangkan sama sekali */
+.nav-menu a:hover {
+  color: rgba(255,255,255,.82);
+  background: transparent;
+}
+.nav-menu a.active:hover {
+  color: var(--merah);
+}
+.btn-chat-nav:hover {
+  background: var(--merah);
+  border-color: var(--merah);
+  color: #fff;
+}
