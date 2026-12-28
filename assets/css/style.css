@@ -3340,3 +3340,34 @@ body {
     animation: none;
   }
 }
+
+/* ===== Navbar original: bar hitam tegas, menu Anton ===== */
+.navbar {
+  background: rgba(10,10,10,.92);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 3px solid var(--merah);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.nav-menu a {
+  font-family: var(--font-judul);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 16px;
+  border-bottom: 0;
+  padding: 8px 4px;
+}
+.nav-menu a.active {
+  color: var(--merah);
+  border-bottom: 0;
+}
+.btn-chat-nav {
+  background: var(--merah);
+  color: #fff;
+  border-radius: 6px;
+  box-shadow: none;
+  font-family: var(--font-judul);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
