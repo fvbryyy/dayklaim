@@ -91,7 +91,7 @@ require __DIR__ . '/templates/header.php';
 <!-- ===== Hero ===== -->
 <section class="hero">
   <div class="hero-img">
-    <img src="<?= BASE_URL ?>/assets/img/hero-kaos.webp" alt="Kaos lipat Dayklaim">
+    <img src="<?= BASE_URL ?>/assets/img/produksi/produksi-1.webp" alt="Produksi sablon kaos Dayklaim">
   </div>
   <div class="hero-blend"></div>
   <div class="hero-in">
