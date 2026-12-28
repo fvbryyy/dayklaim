@@ -2737,3 +2737,113 @@ nav a.active:hover {
 .foot-top {
   grid-template-columns: 1.8fr 1fr 1.2fr;
 }
+
+/* ===== Form pemesanan: rapi, bagus, mudah diisi ===== */
+.frmsec {
+  background: var(--abu-muda);
+  padding: 44px 20px 64px;
+}
+.frmcard {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 18px 44px rgba(20,20,20,.08);
+}
+.fgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 22px;
+}
+.fld.full {
+  grid-column: 1 / -1;
+}
+.fld label {
+  display: block;
+  font-family: var(--font-subjudul);
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.fld input,
+.fld select,
+.fld textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 15px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--garis);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.fld textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.fld input:focus,
+.fld select:focus,
+.fld textarea:focus {
+  outline: none;
+  border-color: var(--merah);
+  box-shadow: 0 0 0 4px rgba(227,0,22,.12);
+}
+.fld .hint {
+  font-size: 12.5px;
+  color: var(--abu);
+  margin-top: 6px;
+  font-weight: 400;
+}
+.drop {
+  display: block;
+  border: 2px dashed var(--garis);
+  border-radius: 14px;
+  padding: 26px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.drop:hover {
+  border-color: var(--merah);
+  background: var(--merah-muda);
+}
+.drop input {
+  display: none;
+}
+.dpnote {
+  background: var(--merah-muda);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+  margin-top: 24px;
+}
+.btn-big {
+  width: 100%;
+  margin-top: 18px;
+  background: var(--merah);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 17px;
+  font-family: var(--font-subjudul);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(227,0,22,.28);
+  transition: transform .18s ease;
+}
+.btn-big:hover {
+  transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+  .frmcard {
+    padding: 24px 20px;
+  }
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
+}
