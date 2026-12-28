@@ -1906,3 +1906,13 @@ button {
   }
 
 }
+
+/* Area upload desain: input file asli disembunyikan, label-nya yang diklik */
+.drop {
+  display: block;
+  cursor: pointer;
+}
+
+.drop input[type="file"] {
+  display: none;
+}
