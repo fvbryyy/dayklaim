@@ -4230,3 +4230,11 @@ body {
     object-position: center 18%;
   }
 }
+
+@media (max-width: 768px) {
+  .marquee {
+    font-size: 13px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+}
