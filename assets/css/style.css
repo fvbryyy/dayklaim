@@ -4380,3 +4380,16 @@ body {
   .band { padding-top: 116px; padding-bottom: 40px; }
   .sec { padding-top: 44px; padding-bottom: 56px; }
 }
+
+/* Footer mobile disesuaikan */
+@media (max-width: 768px) {
+  .foot {
+    padding: 36px 20px 24px;
+  }
+  .foot-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 20px;
+  }
+  .foot h4 { font-size: 14px; }
+  .foot a, .foot p { font-size: 13.5px; }
+}
