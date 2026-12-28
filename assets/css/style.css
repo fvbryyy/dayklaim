@@ -2412,3 +2412,28 @@ nav a.active:hover {
     padding: 11px 15px 11px 12px;
   }
 }
+
+/* ===== Rapikan kesejajaran: grid rata, tanpa offset bertingkat ===== */
+.prodgrid,
+.galgrid,
+.whygrid,
+.pgrid,
+.steps2,
+.stats {
+  align-items: stretch;
+}
+.gph.off,
+.prodgrid .ptile:nth-child(2),
+.gal2 .gph:nth-child(3n+2),
+.g9 .gph:nth-child(3n+2),
+.pgrid .pcard:nth-child(4n+2) {
+  margin-top: 0;
+}
+.whycard,
+.pcard,
+.ptile {
+  height: 100%;
+}
+.stat {
+  align-self: center;
+}
