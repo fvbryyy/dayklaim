@@ -3470,3 +3470,12 @@ body {
 .h-dayklaim {
   transform: none;
 }
+
+/* Hero penuh layar, sisi kiri sedikit lebih gelap */
+.hero {
+  min-height: 100svh;
+}
+.hero-blend {
+  background: linear-gradient(90deg, rgba(10,10,10,.86) 0%, rgba(10,10,10,.58) 48%, rgba(10,10,10,.14) 100%),
+              linear-gradient(0deg, rgba(10,10,10,.66) 0%, transparent 48%);
+}
