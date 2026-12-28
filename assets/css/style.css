@@ -4155,3 +4155,39 @@ body {
     justify-content: center;
   }
 }
+
+/* Mobile hero tetap seperti desktop: foto latar, teks kiri nge-blend */
+@media (max-width: 768px) {
+  .hero {
+    min-height: calc(100svh - 16px);
+    justify-content: flex-end;
+    padding: 0 20px 48px;
+    text-align: left;
+    align-items: stretch;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    order: 0;
+  }
+  .hero-blend {
+    display: block;
+    background: linear-gradient(0deg, rgba(5,5,5,.95) 0%, rgba(5,5,5,.72) 42%, rgba(5,5,5,.30) 78%, rgba(5,5,5,.45) 100%);
+    z-index: 1;
+  }
+  .hero-in {
+    text-align: left;
+    padding: 0;
+  }
+  .h-line1, .h-dayklaim {
+    text-align: left;
+  }
+  .slogan {
+    justify-content: flex-start;
+  }
+  .hero-cta {
+    justify-content: flex-start;
+  }
+}
