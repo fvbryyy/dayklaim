@@ -106,16 +106,6 @@ require __DIR__ . '/templates/header.php';
   <div class="marquee-track"><span>KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span><span aria-hidden="true">KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span></div>
 </div>
 
-<!-- ===== Statistik usaha ===== -->
-<section class="stats">
-  <?php foreach ($statistik as [$angka, $label]): ?>
-  <div class="stat">
-    <div class="num"><?= $angka ?></div>
-    <div class="lab"><?= e($label) ?></div>
-  </div>
-  <?php endforeach; ?>
-</section>
-
 <!-- ===== Custom produk (data dari tabel produk) ===== -->
 <section class="prod2">
   <div class="sec-head">
@@ -142,6 +132,16 @@ require __DIR__ . '/templates/header.php';
     <a class="btn-katalog" href="<?= BASE_URL ?>/produk.php">Lihat Katalog</a>
     <a class="btn-pesan" href="<?= BASE_URL ?>/pesan.php">Pesan Sekarang</a>
   </div>
+</section>
+
+<!-- ===== Statistik usaha ===== -->
+<section class="stats">
+  <?php foreach ($statistik as [$angka, $label]): ?>
+  <div class="stat">
+    <div class="num"><?= $angka ?></div>
+    <div class="lab"><?= e($label) ?></div>
+  </div>
+  <?php endforeach; ?>
 </section>
 
 <!-- ===== Kenapa pilih Dayklaim ===== -->
@@ -171,19 +171,6 @@ require __DIR__ . '/templates/header.php';
   </div>
 </section>
 
-<!-- ===== Cara pesan ===== -->
-<section class="cara2" id="cara-pesan">
-  <h2>Cara pesan</h2>
-  <div class="steps2">
-    <?php foreach ($langkahPesan as $i => $langkah): ?>
-    <div class="step2">
-      <span class="n"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-      <span class="t"><?= $langkah ?></span>
-    </div>
-    <?php endforeach; ?>
-  </div>
-</section>
-
 <!-- ===== Produksi ===== -->
 <section class="prodsec">
   <h2>Produksi</h2>
@@ -208,6 +195,19 @@ require __DIR__ . '/templates/header.php';
         <span class="pm"><?= $i === 0 ? '&minus;' : '+' ?></span>
       </div>
       <div class="a"<?= $i === 0 ? '' : ' hidden' ?>><?= $jawab ?></div>
+    </div>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<!-- ===== Cara pesan ===== -->
+<section class="cara2" id="cara-pesan">
+  <h2>Cara pesan</h2>
+  <div class="steps2">
+    <?php foreach ($langkahPesan as $i => $langkah): ?>
+    <div class="step2">
+      <span class="n"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+      <span class="t"><?= $langkah ?></span>
     </div>
     <?php endforeach; ?>
   </div>
