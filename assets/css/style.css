@@ -3803,3 +3803,20 @@ body {
 .step2::after {
   content: none;
 }
+
+/* Cara pesan berbingkai rapi */
+.steps2 {
+  gap: 20px;
+  align-items: stretch;
+}
+.step2 {
+  border: 1px solid #e4e4e4;
+  border-top: 3px solid var(--gelap);
+  border-radius: 6px;
+  padding: 22px 22px 26px;
+  height: 100%;
+}
+.step2:last-child {
+  border: 1px solid #e4e4e4;
+  border-top: 3px solid var(--merah);
+}
