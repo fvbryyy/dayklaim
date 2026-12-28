@@ -4219,3 +4219,14 @@ body {
     z-index: 2;
   }
 }
+
+/* Mobile hero: teks naik, gambar naik */
+@media (max-width: 768px) {
+  .hero {
+    justify-content: center !important;
+    padding-bottom: 24px !important;
+  }
+  .hero-img img {
+    object-position: center 18%;
+  }
+}
