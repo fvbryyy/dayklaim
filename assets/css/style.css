@@ -3207,3 +3207,11 @@ textarea:focus-visible {
 .h-dayklaim {
   font-size: clamp(104px, 11.8vw, 168px);
 }
+
+/* Hilangkan strip putih di bawah marquee */
+.prod2 {
+  background: var(--abu-muda);
+}
+body {
+  background: var(--gelap);
+}
