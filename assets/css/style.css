@@ -4514,3 +4514,10 @@ body {
     color: #fff;
   }
 }
+
+@media (max-width: 768px) {
+  .hero {
+    justify-content: flex-end !important;
+    padding-bottom: 30px !important;
+  }
+}
