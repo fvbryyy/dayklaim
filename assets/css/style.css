@@ -4428,3 +4428,7 @@ body {
   .foto-besar-teks strong { font-size: 22px; }
   .foto-besar-teks span { font-size: 14px; }
 }
+
+@media (max-width: 768px) {
+  .foto-besar { height: 230px; }
+}
