@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const jalankan = (el) => {
     const teks = el.textContent.trim();
     const awalan = teks.startsWith('±') ? '±' : '';
+    const pakaiPemisah = /\d\.\d/.test(teks);
     const target = parseInt(teks.replace(/[^0-9]/g, ''), 10);
     if (!target) return;
     const mulai = performance.now();
@@ -38,7 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const langkah = (sekarang) => {
       const p = Math.min((sekarang - mulai) / durasi, 1);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = awalan + format(Math.round(target * eased));
+      const nilai = Math.round(target * eased);
+      el.textContent = awalan + (pakaiPemisah ? format(nilai) : String(nilai));
       if (p < 1) requestAnimationFrame(langkah);
     };
     requestAnimationFrame(langkah);

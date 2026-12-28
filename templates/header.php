@@ -11,7 +11,7 @@ $halamanAktif = $halamanAktif ?? '';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= e($judulHalaman ?? 'Dayklaim Indonesia') ?> &mdash; Dayklaim</title>
+<title><?= e($judulHalaman ?? 'Dayklaim Indonesia') ?> Dayklaim</title>
 <?= linkFont() ?>
 <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>

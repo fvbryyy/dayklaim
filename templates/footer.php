@@ -3,7 +3,7 @@
   <div class="foot-top">
     <div class="fbrand">
       <img src="<?= BASE_URL ?>/assets/img/logo.png" alt="Dayklaim">
-      <p>Konveksi rumahan di Bantul &mdash; kaos, kemeja, dan jaket sesuai kebutuhan Anda.</p>
+      <p>Konveksi rumahan di Bantul yang menyediakan kaos, kemeja, dan jaket sesuai kebutuhan Anda.</p>
       <p class="fslogan">Let&rsquo;s Print Together</p>
     </div>
     <div class="fcol">

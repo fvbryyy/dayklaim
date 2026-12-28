@@ -654,7 +654,8 @@ nav a.active {
 
 .foot-bot {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   border-top: 1px solid #2A2A2A;
   padding: 20px 0 28px;
   font-size: 13px;
@@ -4538,5 +4539,46 @@ body {
   .hero-cta a {
     padding: 8px 14px !important;
     font-size: 13px !important;
+  }
+}
+
+/* ===== Menu navbar aktif: pil garis tepi merah ===== */
+.nav-menu {
+  gap: 18px;
+}
+.nav-menu a {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  padding: 8px 20px;
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease;
+}
+.nav-menu a::after {
+  display: none;
+}
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  color: #fff;
+  background: transparent;
+  border-color: var(--merah);
+}
+.navbar .nav-menu a.active,
+.navbar .nav-menu a.active:hover {
+  color: #fff !important;
+  background: transparent !important;
+  border: 3px solid var(--merah) !important;
+  border-radius: 999px !important;
+}
+@media (max-width: 768px) {
+  .nav-menu {
+    gap: 4px;
+  }
+  .nav-menu a {
+    border: 0;
+    border-radius: 0;
+    padding: 12px 4px;
+  }
+  .navbar .nav-menu a.active,
+  .navbar .nav-menu a.active:hover {
+    border: 0 !important;
   }
 }
