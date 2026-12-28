@@ -4305,3 +4305,20 @@ body {
   .ptile { height: 104px !important; }
   .marquee { font-size: 12px; }
 }
+
+/* HP: Cara pesan dua kolom, navbar tidak tembus */
+@media (max-width: 768px) {
+  .steps2 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  .step2 {
+    padding: 16px 14px 18px;
+  }
+  .step2 .t { font-size: 15px; }
+  .step2 .d { font-size: 13px; }
+  .navbar {
+    z-index: 100;
+    background: #0a0a0a !important;
+  }
+}
