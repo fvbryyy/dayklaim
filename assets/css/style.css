@@ -4454,3 +4454,8 @@ body {
     padding-bottom: 34px;
   }
 }
+
+@media (max-width: 768px) {
+  .hero-cta { margin-top: 18px; gap: 16px; }
+  .slogan { margin-top: 10px; }
+}
