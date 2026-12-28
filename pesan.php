@@ -27,9 +27,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Kepala halaman ===== -->
 <section class="band">
-  <div class="band-kicker">DAYKLAIM INDONESIA</div>
   <h1>FORMULIR <span class="red">PEMESANAN</span></h1>
-  <p class="band-sub">Lengkapi detail pesanan Anda. Tim Dayklaim akan mengonfirmasi pesanan melalui WhatsApp.</p>
 </section>
 
 <!-- ===== Form pemesanan ===== -->

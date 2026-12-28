@@ -40,9 +40,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Kepala halaman ===== -->
 <section class="band">
-  <div class="band-kicker">DAYKLAIM INDONESIA</div>
   <h1>PRODUK <span class="red">KAMI</span></h1>
-  <p class="band-sub">Kaos, kemeja, jaket, dan lainnya &mdash; harga menyesuaikan bahan dan jumlah. Minimal pemesanan 12 pcs per desain.</p>
 </section>
 
 <!-- ===== Katalog produk ===== -->

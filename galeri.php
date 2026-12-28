@@ -62,9 +62,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Kepala halaman ===== -->
 <section class="band">
-  <div class="band-kicker">DAYKLAIM INDONESIA</div>
   <h1>GALERI</h1>
-  <p class="band-sub">Hasil produksi Dayklaim &mdash; kaos, kemeja, jaket, dan lainnya.</p>
 </section>
 
 <!-- ===== Galeri produksi ===== -->
