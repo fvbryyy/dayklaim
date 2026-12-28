@@ -4521,3 +4521,11 @@ body {
     padding-bottom: 30px !important;
   }
 }
+
+@media (max-width: 768px) {
+  .hero-cta a {
+    padding: 10px 16px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}
