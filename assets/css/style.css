@@ -3190,3 +3190,12 @@ textarea:focus-visible {
   color: #0b3d20;
   box-shadow: 0 10px 24px rgba(37,211,102,.35);
 }
+
+/* Hero: foto terlihat, gelap secukupnya tidak hitam pekat */
+.hero-blend {
+  background: linear-gradient(90deg, rgba(12,12,12,.78) 0%, rgba(12,12,12,.52) 48%, rgba(12,12,12,.12) 100%),
+              linear-gradient(0deg, rgba(12,12,12,.62) 0%, transparent 48%);
+}
+.hero-img img {
+  filter: brightness(1.08) saturate(1.05);
+}
