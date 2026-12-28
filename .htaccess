@@ -1,0 +1,7 @@
+# Matikan daftar isi folder
+Options -Indexes
+
+# Tolak akses langsung ke file sensitif
+<FilesMatch "\.(sql|md|gitkeep)$">
+    Require all denied
+</FilesMatch>
