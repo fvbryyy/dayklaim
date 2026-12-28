@@ -4056,3 +4056,26 @@ body {
     justify-content: flex-end;
   }
 }
+
+/* ===== Mobile hero tengah seperti referensi ===== */
+@media (max-width: 768px) {
+  .hero {
+    text-align: center;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 56px;
+  }
+  .hero-blend {
+    background: linear-gradient(0deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.45) 55%, rgba(5,5,5,.25) 100%);
+  }
+  .h-line1, .h-dayklaim {
+    transform: none;
+    text-align: center;
+  }
+  .slogan {
+    justify-content: center;
+  }
+  .hero-cta {
+    justify-content: center;
+  }
+}
