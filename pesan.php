@@ -79,6 +79,23 @@ require __DIR__ . '/templates/header.php';
           <div class="ukuran-total">Total: <b id="totalPcs">0 pcs</b> <span id="totalHint" class="hint">kurang 12 pcs lagi</span></div>
           <input type="hidden" name="jumlah" id="jumlahTotal" value="0">
         </div>
+        <div class="fld full">
+          <label>Model Lengan <span class="hint">(boleh lebih dari satu, detailnya dibahas di WhatsApp)</span></label>
+          <div class="chip-row">
+            <?php foreach (['Pendek', '3/4', '7/8', 'Panjang'] as $lengan): ?>
+            <label class="chip-pilih"><input type="checkbox" name="lengan[]" value="<?= $lengan ?>"><span><?= $lengan ?></span></label>
+            <?php endforeach; ?>
+          </div>
+        </div>
+        <div class="fld full">
+          <label>Tambahan Khusus <span class="hint">(opsional)</span></label>
+          <div class="chip-row">
+            <?php foreach (['Rib custom', 'Kerah custom', 'Bordir', 'Sablon DTF', 'Ukuran anak', 'Ukuran custom (cm)'] as $tambahan): ?>
+            <label class="chip-pilih"><input type="checkbox" name="tambahan[]" value="<?= $tambahan ?>"><span><?= $tambahan ?></span></label>
+            <?php endforeach; ?>
+          </div>
+          <div class="hint">Varian lain yang belum ada di sini tulis saja di Catatan &mdash; nanti dibahas santai di WhatsApp sampai fix.</div>
+        </div>
         <div class="fld">
           <label for="deadline">Deadline</label>
           <input type="text" id="deadline" name="deadline" placeholder="dd/mm/yyyy">
