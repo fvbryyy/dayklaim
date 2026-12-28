@@ -4432,3 +4432,15 @@ body {
 @media (max-width: 768px) {
   .foto-besar { height: 230px; }
 }
+
+@media (max-width: 768px) {
+  .prodgrid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+  .hero {
+    aspect-ratio: 1 / 1;
+  }
+  .h-line1 { font-size: 18px; }
+  .h-dayklaim { font-size: clamp(36px, 11vw, 48px); }
+}
