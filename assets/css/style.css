@@ -2364,32 +2364,7 @@ nav a.active:hover {
   }
 }
 
-/* ===== Adopsi longgar: strip promo, WA melayang, statistik hidup ===== */
-.strip-promo {
-  background: var(--merah);
-  color: #fff;
-  overflow: hidden;
-  white-space: nowrap;
-  font-family: var(--font-subjudul);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 2px;
-  padding: 8px 0;
-}
-.strip-promo-track {
-  display: inline-flex;
-  animation: marquee-jalan 22s linear infinite;
-}
-.strip-promo-track > span {
-  padding-right: 8px;
-}
-.strip-promo b {
-  margin: 0 14px;
-  opacity: .65;
-}
-.strip-promo:hover .strip-promo-track {
-  animation-play-state: paused;
-}
+/* ===== Adopsi longgar: WA melayang, statistik hidup ===== */
 .wa-melayang {
   position: fixed;
   right: 20px;
@@ -2435,9 +2410,5 @@ nav a.active:hover {
     right: 14px;
     bottom: 14px;
     padding: 11px 15px 11px 12px;
-  }
-  .strip-promo {
-    font-size: 11px;
-    letter-spacing: 1.5px;
   }
 }
