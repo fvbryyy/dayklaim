@@ -62,18 +62,22 @@ require __DIR__ . '/templates/header.php';
           </select>
           <div class="hint">Bahan boleh dikosongkan &mdash; nanti dibahas di WhatsApp.</div>
         </div>
-        <!-- Rincian ukuran: pelanggan isi jumlah per ukuran S/ M/ L/ XL,
-             total otomatis di bawah; minimal 12 pcs, dicek saat submit.
-             Bila ukuran lain (anak, cm, free size), gunakan chip di bawah. -->
-        <div class="fld">
-          <label>Ukuran <span class="hint">(pilih S/M/L/XL atau tambah custom)</span></label>
-          <div class="ukuran-chip-row">
-            <span class="ukuran-chip-label">Ukuran:</span>
-            <button type="button" class="ukuran-chip" data-nama="S">S</button>
-            <button type="button" class="ukuran-chip" data-nama="M">M</button>
-            <button type="button" class="ukuran-chip" data-nama="L">L</button>
-            <button type="button" class="ukuran-chip" data-nama="XL">XL</button>
+        <div class="fld full">
+          <label>Ukuran &amp; Jumlah <span class="hint">(minimal total 12 pcs)</span></label>
+          <div class="ukuran-grid">
+            <?php foreach (['S', 'M', 'L', 'XL'] as $ukuran): ?>
+            <div class="ukuran-item">
+              <span class="ukuran-nama"><?= $ukuran ?></span>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-aksi="kurang" aria-label="Kurangi <?= $ukuran ?>">&minus;</button>
+                <input type="number" name="ukuran[<?= $ukuran ?>]" value="0" min="0" inputmode="numeric" aria-label="Jumlah ukuran <?= $ukuran ?>">
+                <button type="button" class="step-btn" data-aksi="tambah" aria-label="Tambah <?= $ukuran ?>">+</button>
+              </div>
+            </div>
+            <?php endforeach; ?>
           </div>
+          <div class="ukuran-total">Total: <b id="totalPcs">0 pcs</b> <span id="totalHint" class="hint">kurang 12 pcs lagi</span></div>
+          <input type="hidden" name="jumlah" id="jumlahTotal" value="0">
         </div>
         <div class="fld">
           <label for="deadline">Deadline</label>

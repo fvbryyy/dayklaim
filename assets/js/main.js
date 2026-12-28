@@ -63,3 +63,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 600);
 });
+
+// Pemilih ukuran form pesan: tombol +/- dan total pcs otomatis.
+document.addEventListener('DOMContentLoaded', () => {
+  const item = document.querySelectorAll('.ukuran-item');
+  if (!item.length) return;
+  const totalEl = document.getElementById('totalPcs');
+  const hintEl = document.getElementById('totalHint');
+  const jumlahEl = document.getElementById('jumlahTotal');
+  const hitung = () => {
+    let total = 0;
+    item.forEach((it) => {
+      const input = it.querySelector('input');
+      const nilai = Math.max(0, parseInt(input.value, 10) || 0);
+      input.value = nilai;
+      total += nilai;
+      it.classList.toggle('ada', nilai > 0);
+    });
+    totalEl.textContent = total + ' pcs';
+    jumlahEl.value = total;
+    hintEl.textContent = total >= 12 ? 'sudah memenuhi minimal order' : 'kurang ' + (12 - total) + ' pcs lagi';
+  };
+  item.forEach((it) => {
+    const input = it.querySelector('input');
+    it.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = btn.dataset.aksi === 'tambah' ? 1 : -1;
+        input.value = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
+        hitung();
+      });
+    });
+    input.addEventListener('input', hitung);
+  });
+  hitung();
+});

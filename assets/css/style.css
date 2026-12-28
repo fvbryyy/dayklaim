@@ -2847,3 +2847,67 @@ nav a.active:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Pemilih ukuran: stepper enak diklik ===== */
+.ukuran-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.ukuran-item {
+  border: 1.5px solid var(--garis);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  transition: border-color .18s ease, background .18s ease;
+}
+.ukuran-item.ada {
+  border-color: var(--merah);
+  background: var(--merah-muda);
+}
+.ukuran-nama {
+  display: block;
+  font-family: var(--font-judul);
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.step-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--garis);
+  background: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+.step-btn:hover {
+  border-color: var(--merah);
+  color: var(--merah);
+}
+.stepper input {
+  width: 48px;
+  text-align: center;
+  padding: 8px 4px;
+  font-weight: 800;
+}
+.ukuran-total {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.ukuran-total b {
+  color: var(--merah);
+  font-size: 18px;
+}
+@media (max-width: 768px) {
+  .ukuran-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
