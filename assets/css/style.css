@@ -4100,3 +4100,17 @@ body {
     padding: 13px 22px;
   }
 }
+
+/* Mobile: teks nge-blend dengan background foto */
+@media (max-width: 768px) {
+  .hero-blend {
+    background: linear-gradient(0deg, rgba(5,5,5,.96) 0%, rgba(5,5,5,.78) 38%, rgba(5,5,5,.28) 72%, rgba(5,5,5,.42) 100%);
+    z-index: 1;
+  }
+  .hero-in {
+    padding-bottom: 44px;
+  }
+  .h-line1, .h-dayklaim, .slogan .txt {
+    text-shadow: 0 4px 24px rgba(0,0,0,.65);
+  }
+}
