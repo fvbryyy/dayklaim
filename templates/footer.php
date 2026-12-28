@@ -22,7 +22,6 @@
   </div>
   <div class="foot-bot">
     <div>&copy; <?= date('Y') ?> Dayklaim Indonesia</div>
-    <div>Min. order 12 pcs &middot; DP 50%</div>
   </div>
 </footer>
 </div>
