@@ -2638,3 +2638,53 @@ nav a.active:hover {
 .stat .lab {
   text-align: center;
 }
+
+/* ===== Custom produk: chip pesan di tile + tombol katalog/pesan ===== */
+.ptile {
+  position: relative;
+}
+.ptile-pesan {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  font-style: normal;
+  font-family: var(--font-subjudul);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  background: var(--merah);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+.prod-aksi {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.btn-katalog,
+.btn-pesan {
+  font-family: var(--font-subjudul);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.btn-katalog {
+  background: #fff;
+  color: var(--gelap);
+  border: 2px solid var(--gelap);
+}
+.btn-pesan {
+  background: var(--merah);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(227,0,22,.28);
+}
+.btn-katalog:hover,
+.btn-pesan:hover {
+  transform: translateY(-2px);
+}

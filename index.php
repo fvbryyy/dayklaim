@@ -116,29 +116,35 @@ require __DIR__ . '/templates/header.php';
   <?php endforeach; ?>
 </section>
 
-<!-- ===== Produk kami (data dari tabel produk) ===== -->
+<!-- ===== Custom produk (data dari tabel produk) ===== -->
 <section class="prod2">
   <div class="sec-head">
-    <h2>Produk kami</h2>
-    <a class="sec-link" href="<?= BASE_URL ?>/produk.php">Semua produk &rarr;</a>
+    <h2>Custom Produk di Dayklaim</h2>
+    <a class="sec-link" href="<?= BASE_URL ?>/produk.php">Lihat Katalog &rarr;</a>
   </div>
   <div class="prodgrid">
     <?php foreach ($produkBeranda as $i => $produk): ?>
       <?php $fotoProduk = $produk['foto'] ?: fotoKatalogBawaan($produk['nama']); ?>
       <?php if (!empty($fotoProduk)): ?>
-    <a class="ptile photo" href="<?= BASE_URL ?>/produk.php">
+    <a class="ptile photo" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">
       <img src="<?= e(urlFoto($fotoProduk, '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
       <span><?= e(strtoupper($produk['nama'])) ?></span>
+      <em class="ptile-pesan">PESAN</em>
     </a>
       <?php else: ?>
-    <a class="ptile <?= kelasTile($i) ?>" href="<?= BASE_URL ?>/produk.php">
+    <a class="ptile <?= kelasTile($i) ?>" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">
       <span><?= e(strtoupper($produk['nama'])) ?></span>
+      <em class="ptile-pesan">PESAN</em>
     </a>
       <?php endif; ?>
     <?php endforeach; ?>
     <a class="ptile more" href="<?= BASE_URL ?>/produk.php">
-      <span>Lihat Semua<br>Produk &rarr;</span>
+      <span>Lihat<br>Katalog &rarr;</span>
     </a>
+  </div>
+  <div class="prod-aksi">
+    <a class="btn-katalog" href="<?= BASE_URL ?>/produk.php">Lihat Katalog</a>
+    <a class="btn-pesan" href="<?= BASE_URL ?>/pesan.php">Pesan Sekarang</a>
   </div>
 </section>
 
