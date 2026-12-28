@@ -13,15 +13,18 @@ $halamanAktif = $halamanAktif ?? '';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($judulHalaman ?? 'Dayklaim Indonesia') ?> &mdash; Dayklaim</title>
 <?= linkFont() ?>
-<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>
 <body>
 <div class="page">
-<div class="navpill">
-  <nav>
-    <a href="<?= BASE_URL ?>/index.php"<?= $halamanAktif === 'beranda' ? ' class="active"' : '' ?>>BERANDA</a>
-    <a href="<?= BASE_URL ?>/produk.php"<?= $halamanAktif === 'produk' ? ' class="active"' : '' ?>>PRODUK</a>
-    <a href="<?= BASE_URL ?>/galeri.php"<?= $halamanAktif === 'galeri' ? ' class="active"' : '' ?>>GALERI</a>
-    <a href="<?= BASE_URL ?>/pesan.php"<?= $halamanAktif === 'pesan' ? ' class="active"' : '' ?>>PESAN</a>
+<header class="navbar">
+  <a class="logo-atas" href="<?= BASE_URL ?>/index.php"><img src="<?= BASE_URL ?>/assets/img/logo.png" alt="Dayklaim"></a>
+  <nav class="nav-menu">
+    <a href="<?= BASE_URL ?>/index.php"<?= $halamanAktif === 'beranda' ? ' class="active"' : '' ?>>Beranda</a>
+    <a href="<?= BASE_URL ?>/produk.php"<?= $halamanAktif === 'produk' ? ' class="active"' : '' ?>>Produk</a>
+    <a href="<?= BASE_URL ?>/galeri.php"<?= $halamanAktif === 'galeri' ? ' class="active"' : '' ?>>Galeri</a>
+    <a href="<?= BASE_URL ?>/pesan.php"<?= $halamanAktif === 'pesan' ? ' class="active"' : '' ?>>Pesan</a>
   </nav>
-</div>
+  <button class="btn-menu-mobile" type="button" aria-label="Buka menu">&#9776;</button>
+  <a class="btn-chat-nav" href="<?= e(tautanWa(WA_ADMIN, 'Halo Dayklaim, saya mau konsultasi pesanan.')) ?>" target="_blank" rel="noopener">Chat Sekarang</a>
+</header>

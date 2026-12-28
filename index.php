@@ -16,17 +16,17 @@ $statistik = [
     ['12', 'pcs min. order'],
 ];
 $keunggulan = [
-    ['Rp', 'Harga Menyesuaikan', 'Pilih produk, bahan, dan jumlah &mdash; harga menyesuaikan kebutuhan Anda.', false],
-    ['%', 'DP 50%', 'Produksi dimulai setelah detail pesanan disepakati dan DP diterima.', false],
-    ['&#10003;', 'Lacak via E-Nota', 'Cek status pesanan kapan saja lewat tautan e-nota, tanpa perlu tanya-tanya.', true],
+    ['01', 'Produksi Langsung di Workshop Sendiri', 'Pesanan dikerjakan langsung oleh tim Dayklaim di Bantul, tanpa perantara &mdash; harga menyesuaikan produk, bahan, dan jumlah.', false],
+    ['02', 'Minimal Order 12 Pcs', 'Mulai dari 12 pcs per desain, cocok untuk komunitas, sekolah, sampai instansi. DP 50%, sisanya saat ambil/kirim.', false],
+    ['03', 'Pantau Status via E-Nota', 'Setiap pesanan dapat tautan e-nota: cek status produksi kapan saja tanpa login dan tanpa perlu tanya-tanya.', true],
 ];
 $langkahPesan = [
-    'Pilih produk',
-    'Isi form pemesanan',
-    'Bayar DP 50%',
-    'Produksi',
-    'Cek status di e-nota',
-    'Pelunasan &amp; ambil/kirim',
+    ['Pilih produk', 'Lihat katalog, tentukan jenis dan jumlah. Minimal order 12 pcs.'],
+    ['Isi form pemesanan', 'Isi data dan rincian ukuran. Langsung dapat tautan e-nota.'],
+    ['Bayar DP 50%', 'Konsultasi desain dan bahan di WhatsApp sampai fix, lalu DP 50%.'],
+    ['Produksi', 'Pesanan masuk antrean produksi setelah DP diterima.'],
+    ['Cek status di e-nota', 'Pantau status produksi kapan saja dari tautan e-nota, tanpa login.'],
+    ['Pelunasan &amp; ambil/kirim', 'Pelunasan saat pesanan diambil atau dikirim.'],
 ];
 // Foto produksi asli dari Drive (folder Aset > Produksi), file di
 // assets/img/produksi/. Labelnya masih umum, sesuaikan per foto
@@ -106,6 +106,34 @@ require __DIR__ . '/templates/header.php';
   <div class="marquee-track"><span>KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span><span aria-hidden="true">KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span></div>
 </div>
 
+<!-- ===== Custom produk (data dari tabel produk) ===== -->
+<section class="prod2">
+  <div class="sec-head">
+    <h2>Custom Produk di Dayklaim</h2>
+  </div>
+  <div class="prodgrid">
+    <?php foreach ($produkBeranda as $i => $produk): ?>
+      <?php $fotoProduk = $produk['foto'] ?: fotoKatalogBawaan($produk['nama']); ?>
+      <?php if (!empty($fotoProduk)): ?>
+    <a class="ptile photo" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">
+      <img src="<?= e(urlFoto($fotoProduk, '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
+      <span><?= e(strtoupper($produk['nama'])) ?></span>
+      <em class="ptile-pesan">PESAN</em>
+    </a>
+      <?php else: ?>
+    <a class="ptile <?= kelasTile($i) ?>" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">
+      <span><?= e(strtoupper($produk['nama'])) ?></span>
+      <em class="ptile-pesan">PESAN</em>
+    </a>
+      <?php endif; ?>
+    <?php endforeach; ?>
+  </div>
+  <div class="prod-aksi">
+    <a class="btn-katalog" href="<?= BASE_URL ?>/produk.php">Lihat Katalog</a>
+    <a class="btn-pesan" href="<?= BASE_URL ?>/pesan.php">Pesan Sekarang</a>
+  </div>
+</section>
+
 <!-- ===== Statistik usaha ===== -->
 <section class="stats">
   <?php foreach ($statistik as [$angka, $label]): ?>
@@ -116,37 +144,9 @@ require __DIR__ . '/templates/header.php';
   <?php endforeach; ?>
 </section>
 
-<!-- ===== Produk kami (data dari tabel produk) ===== -->
-<section class="prod2">
-  <div class="sec-head">
-    <h2>Produk kami</h2>
-    <a class="sec-link" href="<?= BASE_URL ?>/produk.php">Semua produk &rarr;</a>
-  </div>
-  <div class="prodgrid">
-    <?php foreach ($produkBeranda as $i => $produk): ?>
-      <?php $fotoProduk = $produk['foto'] ?: fotoKatalogBawaan($produk['nama']); ?>
-      <?php if (!empty($fotoProduk)): ?>
-    <a class="ptile photo" href="<?= BASE_URL ?>/produk.php">
-      <img src="<?= e(urlFoto($fotoProduk, '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
-      <span><?= e(strtoupper($produk['nama'])) ?></span>
-    </a>
-      <?php else: ?>
-    <a class="ptile <?= kelasTile($i) ?>" href="<?= BASE_URL ?>/produk.php">
-      <span><?= e(strtoupper($produk['nama'])) ?></span>
-    </a>
-      <?php endif; ?>
-    <?php endforeach; ?>
-    <a class="ptile more" href="<?= BASE_URL ?>/produk.php">
-      <span>Lihat Semua<br>Produk &rarr;</span>
-    </a>
-  </div>
-</section>
-
 <!-- ===== Kenapa pilih Dayklaim ===== -->
 <section class="why2">
-  <div class="bar"></div>
   <h2>Kenapa pilih Dayklaim</h2>
-  <p class="sec-sub">Harga jelas, DP jelas, status jelas.</p>
   <div class="whygrid">
     <?php foreach ($keunggulan as [$ikon, $judul, $teks, $sorot]): ?>
     <div class="whycard<?= $sorot ? ' hot' : '' ?>">
@@ -160,9 +160,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Galeri (data dari tabel galeri) ===== -->
 <section class="gal2">
-  <div class="bar"></div>
   <h2>Galeri</h2>
-  <p class="sec-sub">Dokumentasi hasil produksi Dayklaim.</p>
   <div class="galgrid">
     <?php foreach ($galeriBeranda as $i => $foto): ?>
     <div class="gph<?= $i === 1 ? ' off' : '' ?>">
@@ -173,26 +171,9 @@ require __DIR__ . '/templates/header.php';
   </div>
 </section>
 
-<!-- ===== Cara pesan ===== -->
-<section class="cara2" id="cara-pesan">
-  <div class="bar"></div>
-  <h2>Cara pesan</h2>
-  <p class="sec-sub">Enam langkah, dari pilih produk sampai pelunasan.</p>
-  <div class="steps2">
-    <?php foreach ($langkahPesan as $i => $langkah): ?>
-    <div class="step2">
-      <span class="n"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-      <span class="t"><?= $langkah ?></span>
-    </div>
-    <?php endforeach; ?>
-  </div>
-</section>
-
 <!-- ===== Produksi ===== -->
 <section class="prodsec">
-  <div class="bar"></div>
   <h2>Produksi</h2>
-  <p class="sec-sub">Dikerjakan tim profesional &mdash; dari konsultasi sampai pengiriman.</p>
   <div class="galgrid">
     <?php foreach ($produksi as [$berkas, $label]): ?>
     <div class="gph">
@@ -203,11 +184,19 @@ require __DIR__ . '/templates/header.php';
   </div>
 </section>
 
+
+<!-- ===== Foto produksi besar ===== -->
+<section class="foto-besar">
+  <img src="<?= BASE_URL ?>/assets/img/produksi/produksi-3.webp" alt="Produksi Dayklaim">
+  <div class="foto-besar-teks">
+    <strong>Diproduksi sendiri di Bantul</strong>
+    <span>Dari potong, sablon, sampai packing dikerjakan di tempat yang sama.</span>
+  </div>
+</section>
+
 <!-- ===== FAQ ===== -->
 <section class="faq2" id="faq">
-  <div class="bar"></div>
   <h2>Sering ditanyakan</h2>
-  <p class="sec-sub">Sebelum pesan, cek dulu di sini.</p>
   <div style="margin-top:12px;">
     <?php foreach ($faq as $i => [$tanya, $jawab]): ?>
     <div class="faqitem">
@@ -216,6 +205,20 @@ require __DIR__ . '/templates/header.php';
         <span class="pm"><?= $i === 0 ? '&minus;' : '+' ?></span>
       </div>
       <div class="a"<?= $i === 0 ? '' : ' hidden' ?>><?= $jawab ?></div>
+    </div>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<!-- ===== Cara pesan ===== -->
+<section class="cara2" id="cara-pesan">
+  <h2>Cara pesan</h2>
+  <div class="steps2">
+    <?php foreach ($langkahPesan as $i => $langkah): ?>
+    <div class="step2">
+      <span class="n"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+      <span class="t"><?= $langkah[0] ?></span>
+      <span class="d"><?= $langkah[1] ?></span>
     </div>
     <?php endforeach; ?>
   </div>

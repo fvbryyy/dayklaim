@@ -27,9 +27,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Kepala halaman ===== -->
 <section class="band">
-  <div class="band-kicker">DAYKLAIM INDONESIA</div>
   <h1>FORMULIR <span class="red">PEMESANAN</span></h1>
-  <p class="band-sub">Lengkapi detail pesanan Anda. Tim Dayklaim akan mengonfirmasi pesanan melalui WhatsApp.</p>
 </section>
 
 <!-- ===== Form pemesanan ===== -->
@@ -64,18 +62,21 @@ require __DIR__ . '/templates/header.php';
           </select>
           <div class="hint">Bahan boleh dikosongkan &mdash; nanti dibahas di WhatsApp.</div>
         </div>
-        <!-- Rincian ukuran: pelanggan isi jumlah per ukuran S/ M/ L/ XL,
-             total otomatis di bawah; minimal 12 pcs, dicek saat submit.
-             Bila ukuran lain (anak, cm, free size), gunakan chip di bawah. -->
-        <div class="fld">
-          <label>Ukuran <span class="hint">(pilih S/M/L/XL atau tambah custom)</span></label>
-          <div class="ukuran-chip-row">
-            <span class="ukuran-chip-label">Ukuran:</span>
-            <button type="button" class="ukuran-chip" data-nama="S">S</button>
-            <button type="button" class="ukuran-chip" data-nama="M">M</button>
-            <button type="button" class="ukuran-chip" data-nama="L">L</button>
-            <button type="button" class="ukuran-chip" data-nama="XL">XL</button>
+        <div class="fld full">
+          <label>Ukuran, Lengan &amp; Jumlah <span class="hint">(minimal total 12 pcs)</span></label>
+          <div id="daftarVarian"></div>
+          <button type="button" id="tambahVarian" class="btn-tambah-varian">+ Tambah Varian</button>
+          <div class="ukuran-total">Total: <b id="totalPcs">0 pcs</b> <span id="totalHint" class="hint">kurang 12 pcs lagi</span></div>
+          <input type="hidden" name="jumlah" id="jumlahTotal" value="0">
+        </div>
+        <div class="fld full">
+          <label>Tambahan Khusus <span class="hint">(opsional)</span></label>
+          <div class="chip-row">
+            <?php foreach (['Rib custom', 'Kerah custom', 'Bordir', 'Sablon DTF', 'Ukuran anak', 'Ukuran custom (cm)'] as $tambahan): ?>
+            <label class="chip-pilih"><input type="checkbox" name="tambahan[]" value="<?= $tambahan ?>"><span><?= $tambahan ?></span></label>
+            <?php endforeach; ?>
           </div>
+          <div class="hint">Varian lain yang belum ada di sini tulis saja di Catatan &mdash; nanti dibahas santai di WhatsApp sampai fix.</div>
         </div>
         <div class="fld">
           <label for="deadline">Deadline</label>
