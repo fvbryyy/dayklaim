@@ -88,6 +88,7 @@ require __DIR__ . '/templates/header.php';
   </div>
   <div class="hero-blend"></div>
   <div class="hero-in">
+    <div class="hero-badge">KONVEKSI BANTUL &middot; SEJAK 2018</div>
     <div class="h-line1">TEMPAT BIKIN KAOS</div>
     <div class="h-dayklaim">DAYKLAIM</div>
     <div class="slogan">

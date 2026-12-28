@@ -17,6 +17,7 @@ $halamanAktif = $halamanAktif ?? '';
 </head>
 <body>
 <div class="page">
+<a class="logo-atas" href="<?= BASE_URL ?>/index.php"><img src="<?= BASE_URL ?>/assets/img/logo.png" alt="Dayklaim"></a>
 <div class="navpill">
   <nav>
     <a href="<?= BASE_URL ?>/index.php"<?= $halamanAktif === 'beranda' ? ' class="active"' : '' ?>>BERANDA</a>

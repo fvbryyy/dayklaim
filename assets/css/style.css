@@ -3029,3 +3029,76 @@ textarea:focus-visible {
     padding-bottom: 48px;
   }
 }
+
+/* ===== Header & hero anti-template: logo kiri, nav kanan, hero foto penuh ===== */
+.logo-atas {
+  position: absolute;
+  top: 18px;
+  left: max(24px, calc((100% - var(--lebar-isi)) / 2 + 24px));
+  z-index: 11;
+}
+.logo-atas img {
+  height: 40px;
+  display: block;
+}
+.navpill {
+  left: auto;
+  right: max(24px, calc((100% - var(--lebar-isi)) / 2 + 24px));
+  transform: none;
+}
+.hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.hero-blend {
+  inset: 0;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.72) 46%, rgba(10,10,10,.18) 100%),
+              linear-gradient(0deg, rgba(10,10,10,.88) 0%, transparent 46%);
+}
+.hero-in {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 72px;
+}
+.hero-badge {
+  display: inline-block;
+  font-family: var(--font-subjudul);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,.4);
+  border-radius: 999px;
+  padding: 8px 16px;
+  margin-bottom: 22px;
+}
+.h-dayklaim {
+  text-shadow: 0 10px 40px rgba(0,0,0,.45);
+}
+@media (max-width: 768px) {
+  .logo-atas img {
+    height: 32px;
+  }
+  .navpill {
+    right: 12px;
+  }
+  .hero {
+    min-height: 86vh;
+  }
+  .hero-in {
+    padding-bottom: 48px;
+  }
+}
