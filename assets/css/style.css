@@ -2544,3 +2544,23 @@ nav a.active:hover {
 .step2:last-child .n {
   color: #fff;
 }
+
+/* ===== Marquee produk: lebih kalem dan estetik ===== */
+.marquee {
+  height: 42px;
+  background: var(--gelap);
+  color: rgba(255,255,255,.72);
+  font-family: var(--font-subjudul);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.marquee-track {
+  animation-duration: 46s;
+}
+.marquee b {
+  color: var(--merah);
+  font-weight: 400;
+}
