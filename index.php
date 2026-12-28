@@ -28,13 +28,19 @@ $langkahPesan = [
     'Cek status di e-nota',
     'Pelunasan &amp; ambil/kirim',
 ];
+// Foto produksi asli dari Drive (folder Aset > Produksi), file di
+// assets/img/produksi/. Labelnya masih umum, sesuaikan per foto
+// (mis. cutting, jahit, finishing) setelah dilihat isinya.
 $produksi = [
-    ['produksi-konsultasi.webp', 'Konsultasi &amp; desain'],
-    ['produksi-cutting.webp', 'Cutting kain'],
-    ['produksi-jahit.webp', 'Proses jahit'],
-    ['produksi-finishing.webp', 'Finishing &amp; packing'],
-    ['produksi-qc.webp', 'Quality check'],
-    ['produksi-pengiriman.webp', 'Pengiriman'],
+    ['produksi/produksi-1.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-2.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-3.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-4.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-5.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-6.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-7.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-8.webp', 'Dokumentasi produksi'],
+    ['produksi/produksi-9.webp', 'Dokumentasi produksi'],
 ];
 $faq = [
     ['Minimal pemesanan berapa pcs?', 'Minimal 12 pcs per desain. Untuk jumlah khusus, konsultasikan dulu via WhatsApp.'],
