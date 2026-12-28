@@ -3526,3 +3526,15 @@ body {
 .hero {
   min-height: calc(100svh - 6px);
 }
+
+/* Navbar kembali hitam tegas */
+.navbar {
+  background: rgba(10,10,10,.94);
+  border-bottom: 3px solid var(--merah);
+}
+.nav-menu a {
+  color: rgba(255,255,255,.9);
+}
+.nav-menu a:hover {
+  color: #fff;
+}
