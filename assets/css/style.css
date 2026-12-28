@@ -4244,3 +4244,24 @@ body {
     object-position: center 0%;
   }
 }
+
+/* HP asli: hero lebih pendek dan ramping */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 78svh !important;
+    justify-content: flex-end !important;
+    padding-bottom: 36px !important;
+  }
+  .h-line1 {
+    font-size: 24px;
+  }
+  .h-dayklaim {
+    font-size: clamp(46px, 14.5vw, 64px);
+  }
+  .slogan .txt {
+    font-size: 22px;
+  }
+  .hero-img img {
+    object-position: center 30%;
+  }
+}
