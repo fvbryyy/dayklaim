@@ -4238,3 +4238,9 @@ body {
     padding-bottom: 9px;
   }
 }
+
+@media (max-width: 768px) {
+  .hero-img img {
+    object-position: center 0%;
+  }
+}
