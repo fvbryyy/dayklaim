@@ -3406,3 +3406,32 @@ body {
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Marquee mepet layar, tanpa strip putih */
+.marquee {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.prod2 {
+  background: #f4f4f4;
+  padding-top: 56px;
+}
+/* Judul hero lebih hidup, tidak kaku */
+.h-line1 {
+  letter-spacing: 4px;
+  transform: skewX(-4deg);
+  transform-origin: left bottom;
+}
+.h-dayklaim {
+  transform: skewX(-4deg);
+  transform-origin: left bottom;
+  letter-spacing: 1px;
+}
+/* Slogan tulisan latin */
+.slogan .txt {
+  font-family: 'Caveat', cursive;
+  font-size: 34px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: .5px;
+}
