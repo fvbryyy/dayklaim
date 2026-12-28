@@ -3549,3 +3549,40 @@ body {
 .band {
   padding-top: 128px;
 }
+
+/* ===== Navbar baru: transparan di hero, hitam saat scroll ===== */
+.navbar {
+  background: transparent;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+  transition: background .35s ease, border-color .35s ease, padding .35s ease;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.navbar.scrolled {
+  background: rgba(10,10,10,.94);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.nav-menu {
+  margin-left: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.btn-chat-nav {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+.btn-chat-nav:hover {
+  background: var(--merah);
+  border-color: var(--merah);
+}
+@media (max-width: 900px) {
+  .nav-menu {
+    position: static;
+    transform: none;
+    margin-left: auto;
+  }
+}

@@ -170,3 +170,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   target.forEach((el) => pengamat.observe(el));
 });
+
+// Navbar: transparan di atas, hitam pekat setelah scroll.
+document.addEventListener('DOMContentLoaded', () => {
+  const navbar = document.querySelector('.navbar');
+  if (!navbar) return;
+  const cek = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', cek, { passive: true });
+  cek();
+});
