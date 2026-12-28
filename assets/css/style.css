@@ -4444,3 +4444,13 @@ body {
   .h-line1 { font-size: 18px; }
   .h-dayklaim { font-size: clamp(36px, 11vw, 48px); }
 }
+
+@media (max-width: 768px) {
+  .hero {
+    aspect-ratio: 4 / 3.4;
+  }
+  .prod2 {
+    padding-top: 30px;
+    padding-bottom: 34px;
+  }
+}
