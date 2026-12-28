@@ -3604,3 +3604,42 @@ body {
   padding-top: 12px;
   padding-bottom: 12px;
 }
+
+/* ===== Navbar final keren ===== */
+.navbar {
+  background: #0a0a0a;
+  border-bottom: 0;
+  box-shadow: 0 1px 0 rgba(255,255,255,.07);
+}
+.nav-menu a {
+  position: relative;
+  color: rgba(255,255,255,.82);
+}
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--merah);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s cubic-bezier(.22,.61,.36,1);
+}
+.nav-menu a:hover {
+  color: #fff;
+}
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  transform: scaleX(1);
+}
+.btn-chat-nav {
+  background: var(--merah);
+  border: 2px solid var(--merah);
+  color: #fff;
+}
+.btn-chat-nav:hover {
+  background: transparent;
+  color: #fff;
+}
