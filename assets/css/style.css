@@ -2535,3 +2535,12 @@ nav a.active:hover {
     font-size: 16px;
   }
 }
+
+/* Nomor langkah: merah penuh supaya kelihatan di kartu gelap */
+.step2 .n {
+  color: var(--merah);
+  -webkit-text-stroke: 0;
+}
+.step2:last-child .n {
+  color: #fff;
+}
