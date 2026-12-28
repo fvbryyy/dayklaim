@@ -46,7 +46,6 @@ require __DIR__ . '/templates/header.php';
 <!-- ===== Katalog produk ===== -->
 <section class="sec">
   <h2>Semua produk</h2>
-  <p class="sec-sub">Delapan jenis produk yang bisa dipesan di Dayklaim.</p>
 
   <?php if (!$daftarProduk): ?>
   <!-- Keadaan kosong: tabel produk belum ada isinya -->

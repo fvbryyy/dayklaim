@@ -144,9 +144,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Kenapa pilih Dayklaim ===== -->
 <section class="why2">
-  <div class="bar"></div>
   <h2>Kenapa pilih Dayklaim</h2>
-  <p class="sec-sub">Harga jelas, DP jelas, status jelas.</p>
   <div class="whygrid">
     <?php foreach ($keunggulan as [$ikon, $judul, $teks, $sorot]): ?>
     <div class="whycard<?= $sorot ? ' hot' : '' ?>">
@@ -160,9 +158,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Galeri (data dari tabel galeri) ===== -->
 <section class="gal2">
-  <div class="bar"></div>
   <h2>Galeri</h2>
-  <p class="sec-sub">Dokumentasi hasil produksi Dayklaim.</p>
   <div class="galgrid">
     <?php foreach ($galeriBeranda as $i => $foto): ?>
     <div class="gph<?= $i === 1 ? ' off' : '' ?>">
@@ -175,9 +171,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Cara pesan ===== -->
 <section class="cara2" id="cara-pesan">
-  <div class="bar"></div>
   <h2>Cara pesan</h2>
-  <p class="sec-sub">Enam langkah, dari pilih produk sampai pelunasan.</p>
   <div class="steps2">
     <?php foreach ($langkahPesan as $i => $langkah): ?>
     <div class="step2">
@@ -190,9 +184,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== Produksi ===== -->
 <section class="prodsec">
-  <div class="bar"></div>
   <h2>Produksi</h2>
-  <p class="sec-sub">Dikerjakan tim profesional &mdash; dari konsultasi sampai pengiriman.</p>
   <div class="galgrid">
     <?php foreach ($produksi as [$berkas, $label]): ?>
     <div class="gph">
@@ -205,9 +197,7 @@ require __DIR__ . '/templates/header.php';
 
 <!-- ===== FAQ ===== -->
 <section class="faq2" id="faq">
-  <div class="bar"></div>
   <h2>Sering ditanyakan</h2>
-  <p class="sec-sub">Sebelum pesan, cek dulu di sini.</p>
   <div style="margin-top:12px;">
     <?php foreach ($faq as $i => [$tanya, $jawab]): ?>
     <div class="faqitem">
