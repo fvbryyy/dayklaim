@@ -3306,3 +3306,8 @@ body {
 .prodsec h2::before, .faq2 h2::before, .cara2 h2::before {
   content: none;
 }
+
+/* Garis kartu katalog halus */
+.pcard {
+  border: 1px solid #e4e4e4;
+}
