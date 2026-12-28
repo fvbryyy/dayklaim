@@ -3465,3 +3465,8 @@ body {
 .hero {
   min-height: calc(100svh - 42px);
 }
+
+/* DAYKLAIM tegak, tidak miring */
+.h-dayklaim {
+  transform: none;
+}
