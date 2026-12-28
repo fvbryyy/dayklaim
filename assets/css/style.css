@@ -4137,3 +4137,21 @@ body {
     padding: 26px 20px 40px;
   }
 }
+
+/* Mobile hero rapat: foto full-bleed, tanpa ruang hitam kosong */
+@media (max-width: 768px) {
+  .hero {
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+  .hero-img {
+    height: 38svh;
+  }
+  .hero-in {
+    padding: 24px 20px 34px;
+  }
+  .hero-cta {
+    justify-content: center;
+  }
+}
