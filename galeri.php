@@ -69,7 +69,6 @@ require __DIR__ . '/templates/header.php';
 <section class="sec">
   <div class="sec-head">
     <h2>Galeri</h2>
-    <a class="sec-link" href="<?= BASE_URL ?>/galeri.php">Galeri lengkap &rarr;</a>
   </div>
 
   <!-- Filter kategori -->
