@@ -4373,3 +4373,10 @@ body {
   .pcard p { font-size: 13px; }
   .chip { padding: 8px 16px; font-size: 14px; }
 }
+
+/* Desktop dikecilkan dikit */
+@media (min-width: 769px) {
+  .band h1 { font-size: clamp(40px, 4.6vw, 60px); }
+  .band { padding-top: 116px; padding-bottom: 40px; }
+  .sec { padding-top: 44px; padding-bottom: 56px; }
+}
