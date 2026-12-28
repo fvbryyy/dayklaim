@@ -3878,3 +3878,43 @@ body {
     font-size: clamp(40px, 12vw, 56px);
   }
 }
+
+/* Menu mobile hamburger */
+.btn-menu-mobile {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  margin-left: auto;
+  padding: 4px 8px;
+}
+@media (max-width: 768px) {
+  .btn-menu-mobile {
+    display: block;
+  }
+  .btn-chat-nav {
+    display: none;
+  }
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    transform: none;
+    background: #0a0a0a;
+    flex-direction: column;
+    padding: 10px 20px 18px;
+    gap: 4px;
+  }
+  .nav-menu.buka {
+    display: flex;
+  }
+  .nav-menu a {
+    padding: 12px 4px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    font-size: 17px;
+  }
+}

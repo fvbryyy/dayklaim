@@ -179,3 +179,11 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', cek, { passive: true });
   cek();
 });
+
+// Menu mobile: tombol hamburger membuka/menutup menu.
+document.addEventListener('DOMContentLoaded', () => {
+  const tombol = document.querySelector('.btn-menu-mobile');
+  const menu = document.querySelector('.nav-menu');
+  if (!tombol || !menu) return;
+  tombol.addEventListener('click', () => menu.classList.toggle('buka'));
+});
