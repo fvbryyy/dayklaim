@@ -2704,3 +2704,25 @@ nav a.active:hover {
     height: 210px;
   }
 }
+
+/* ===== Kenapa pilih Dayklaim: tiga kartu seragam sejajar ===== */
+.whygrid {
+  align-items: stretch;
+}
+.whycard,
+.whycard.hot {
+  border: 1px solid var(--garis);
+  border-top: 4px solid var(--gelap);
+  border-radius: 18px;
+  background: #fff;
+  padding: 28px;
+  height: 100%;
+  box-shadow: none;
+}
+.whycard.hot {
+  border-top-color: var(--merah);
+  background: var(--merah-muda);
+}
+.whyic {
+  transform: none;
+}

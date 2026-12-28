@@ -26,10 +26,6 @@
     <div class="fcol">
       <h4>KONTAK</h4>
       <span>Pringgading, Guwosari, Pajangan, Bantul</span>
-      <span class="hot">
-        <a href="<?= e(tautanWa(WA_ADMIN, 'Halo Dayklaim, saya mau konsultasi pesanan.')) ?>"
-           target="_blank" rel="noopener">Chat WhatsApp</a>
-      </span>
       <span>Instagram @dayklaim.indonesia</span>
     </div>
   </div>
