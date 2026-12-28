@@ -4393,3 +4393,32 @@ body {
   .foot h4 { font-size: 14px; }
   .foot a, .foot p { font-size: 13.5px; }
 }
+
+/* Strip keunggulan singkat */
+.unggul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 34px max(60px, calc((100% - var(--lebar-isi)) / 2 + 60px));
+  background: #fff;
+  border-bottom: 1px solid #ececec;
+}
+.unggul strong {
+  display: block;
+  font-size: 17px;
+  color: var(--gelap);
+}
+.unggul span {
+  display: block;
+  color: #666;
+  font-size: 14.5px;
+  margin-top: 4px;
+  line-height: 1.55;
+}
+@media (max-width: 768px) {
+  .unggul {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+}

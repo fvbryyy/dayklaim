@@ -106,6 +106,14 @@ require __DIR__ . '/templates/header.php';
   <div class="marquee-track"><span>KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span><span aria-hidden="true">KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span></div>
 </div>
 
+
+<!-- ===== Strip keunggulan singkat ===== -->
+<section class="unggul">
+  <div><strong>Produksi tangan pertama</strong><span>Dikerjakan sendiri di Bantul sejak 2018.</span></div>
+  <div><strong>Min. order 12 pcs</strong><span>Cocok buat komunitas, sekolah, dan brand.</span></div>
+  <div><strong>Status bisa dipantau</strong><span>Cek produksi kapan saja lewat e-nota.</span></div>
+</section>
+
 <!-- ===== Custom produk (data dari tabel produk) ===== -->
 <section class="prod2">
   <div class="sec-head">
