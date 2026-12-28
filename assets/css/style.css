@@ -3586,3 +3586,13 @@ body {
     margin-left: auto;
   }
 }
+
+/* Band halaman terang supaya tidak menyatu navbar hitam */
+.band {
+  background: #f4f4f4;
+  border-bottom: 1px solid #e4e4e4;
+}
+.band h1 {
+  color: var(--gelap);
+  text-shadow: none;
+}
