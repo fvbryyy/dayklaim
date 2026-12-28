@@ -3435,3 +3435,11 @@ body {
   font-style: normal;
   letter-spacing: .5px;
 }
+
+/* Menu aktif navbar: paksa tanpa pil */
+.navbar .nav-menu a.active,
+.navbar .nav-menu a.active:hover {
+  background: transparent !important;
+  color: var(--merah) !important;
+  border-radius: 0 !important;
+}
