@@ -97,3 +97,58 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   hitung();
 });
+
+// Baris varian form pesan: ukuran + lengan + jumlah, bisa ditambah.
+document.addEventListener('DOMContentLoaded', () => {
+  const daftar = document.getElementById('daftarVarian');
+  if (!daftar) return;
+  const totalEl = document.getElementById('totalPcs');
+  const hintEl = document.getElementById('totalHint');
+  const jumlahEl = document.getElementById('jumlahTotal');
+  const pilihanUkuran = ['S', 'M', 'L', 'XL', 'XXL', 'Anak', 'Custom (cm)'];
+  const pilihanLengan = ['Pendek', '3/4', '7/8', 'Panjang'];
+  const opsi = (daftarOpsi, terpilih) => daftarOpsi.map((o) =>
+    '<option value="' + o + '"' + (o === terpilih ? ' selected' : '') + '>' + o + '</option>').join('');
+  const hitung = () => {
+    let total = 0;
+    daftar.querySelectorAll('.varian-jumlah').forEach((input) => {
+      const nilai = Math.max(0, parseInt(input.value, 10) || 0);
+      input.value = nilai;
+      total += nilai;
+    });
+    totalEl.textContent = total + ' pcs';
+    jumlahEl.value = total;
+    hintEl.textContent = total >= 12 ? 'sudah memenuhi minimal order' : 'kurang ' + (12 - total) + ' pcs lagi';
+  };
+  const buatBaris = (ukuran, lengan, jumlah) => {
+    const row = document.createElement('div');
+    row.className = 'varian-row';
+    row.innerHTML =
+      '<select name="varian_ukuran[]" aria-label="Ukuran">' + opsi(pilihanUkuran, ukuran) + '</select>' +
+      '<select name="varian_lengan[]" aria-label="Model lengan">' + opsi(pilihanLengan, lengan) + '</select>' +
+      '<div class="stepper">' +
+        '<button type="button" class="step-btn" data-aksi="kurang" aria-label="Kurangi">&minus;</button>' +
+        '<input type="number" class="varian-jumlah" name="varian_jumlah[]" value="' + jumlah + '" min="0" inputmode="numeric" aria-label="Jumlah">' +
+        '<button type="button" class="step-btn" data-aksi="tambah" aria-label="Tambah">+</button>' +
+      '</div>' +
+      '<button type="button" class="varian-hapus" aria-label="Hapus varian">&times;</button>';
+    const input = row.querySelector('.varian-jumlah');
+    row.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = btn.dataset.aksi === 'tambah' ? 1 : -1;
+        input.value = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
+        hitung();
+      });
+    });
+    input.addEventListener('input', hitung);
+    row.querySelector('.varian-hapus').addEventListener('click', () => {
+      if (daftar.children.length > 1) row.remove();
+      hitung();
+    });
+    daftar.appendChild(row);
+    hitung();
+  };
+  buatBaris('M', 'Pendek', 0);
+  buatBaris('L', 'Pendek', 0);
+  document.getElementById('tambahVarian').addEventListener('click', () => buatBaris('L', 'Pendek', 0));
+});

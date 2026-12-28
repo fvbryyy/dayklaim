@@ -63,29 +63,11 @@ require __DIR__ . '/templates/header.php';
           <div class="hint">Bahan boleh dikosongkan &mdash; nanti dibahas di WhatsApp.</div>
         </div>
         <div class="fld full">
-          <label>Ukuran &amp; Jumlah <span class="hint">(minimal total 12 pcs)</span></label>
-          <div class="ukuran-grid">
-            <?php foreach (['S', 'M', 'L', 'XL'] as $ukuran): ?>
-            <div class="ukuran-item">
-              <span class="ukuran-nama"><?= $ukuran ?></span>
-              <div class="stepper">
-                <button type="button" class="step-btn" data-aksi="kurang" aria-label="Kurangi <?= $ukuran ?>">&minus;</button>
-                <input type="number" name="ukuran[<?= $ukuran ?>]" value="0" min="0" inputmode="numeric" aria-label="Jumlah ukuran <?= $ukuran ?>">
-                <button type="button" class="step-btn" data-aksi="tambah" aria-label="Tambah <?= $ukuran ?>">+</button>
-              </div>
-            </div>
-            <?php endforeach; ?>
-          </div>
+          <label>Ukuran, Lengan &amp; Jumlah <span class="hint">(minimal total 12 pcs)</span></label>
+          <div id="daftarVarian"></div>
+          <button type="button" id="tambahVarian" class="btn-tambah-varian">+ Tambah Varian</button>
           <div class="ukuran-total">Total: <b id="totalPcs">0 pcs</b> <span id="totalHint" class="hint">kurang 12 pcs lagi</span></div>
           <input type="hidden" name="jumlah" id="jumlahTotal" value="0">
-        </div>
-        <div class="fld full">
-          <label>Model Lengan <span class="hint">(boleh lebih dari satu, detailnya dibahas di WhatsApp)</span></label>
-          <div class="chip-row">
-            <?php foreach (['Pendek', '3/4', '7/8', 'Panjang'] as $lengan): ?>
-            <label class="chip-pilih"><input type="checkbox" name="lengan[]" value="<?= $lengan ?>"><span><?= $lengan ?></span></label>
-            <?php endforeach; ?>
-          </div>
         </div>
         <div class="fld full">
           <label>Tambahan Khusus <span class="hint">(opsional)</span></label>
