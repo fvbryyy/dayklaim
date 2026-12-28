@@ -3460,3 +3460,8 @@ body {
 .page {
   background: #fff;
 }
+
+/* Hero + marquee pas satu layar, tidak ada putih mengintip */
+.hero {
+  min-height: calc(100svh - 42px);
+}
