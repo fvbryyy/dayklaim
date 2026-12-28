@@ -3484,3 +3484,22 @@ body {
 .hero {
   min-height: calc(100svh - 108px);
 }
+
+/* Hero lebih pendek */
+.hero {
+  min-height: calc(100svh - 170px);
+}
+/* Variasi navbar: putih bersih, garis bawah hitam tipis */
+.navbar {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #e4e4e4;
+}
+.nav-menu a {
+  color: #222;
+}
+.nav-menu a:hover {
+  color: var(--merah);
+}
+.nav-menu a.active {
+  color: var(--merah) !important;
+}
