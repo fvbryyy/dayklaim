@@ -1,19 +1,10 @@
-<?php // Kaki halaman publik: footer gelap 4 kolom (desain v21). ?>
+<?php // Kaki halaman publik: footer gelap 3 kolom. ?>
 <footer class="foot">
   <div class="foot-top">
     <div class="fbrand">
       <img src="<?= BASE_URL ?>/assets/img/logo.png" alt="Dayklaim">
       <p>Konveksi rumahan di Bantul &mdash; kaos, kemeja, dan jaket sesuai kebutuhan Anda.</p>
       <p class="fslogan">Let&rsquo;s Print Together</p>
-    </div>
-    <div class="fcol">
-      <h4>PRODUK</h4>
-      <span><a href="<?= BASE_URL ?>/produk.php">Kaos</a></span>
-      <span><a href="<?= BASE_URL ?>/produk.php">Kemeja</a></span>
-      <span><a href="<?= BASE_URL ?>/produk.php">Jaket</a></span>
-      <span><a href="<?= BASE_URL ?>/produk.php">Polo</a></span>
-      <span><a href="<?= BASE_URL ?>/produk.php">Jersey</a></span>
-      <span><a href="<?= BASE_URL ?>/produk.php">Corsa</a></span>
     </div>
     <div class="fcol">
       <h4>NAVIGASI</h4>

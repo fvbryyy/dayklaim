@@ -2732,3 +2732,8 @@ nav a.active:hover {
 .step2:last-child .n {
   color: #fff;
 }
+
+/* Footer 3 kolom setelah kolom produk dihapus */
+.foot-top {
+  grid-template-columns: 1.8fr 1fr 1.2fr;
+}
