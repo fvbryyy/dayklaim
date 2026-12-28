@@ -3215,3 +3215,11 @@ textarea:focus-visible {
 body {
   background: var(--gelap);
 }
+
+/* Kurangi rasa template AI: datar, tegas, tanpa bayangan lebay */
+.btn-cta, .btn-pesan, .btn-katalog, .btn-big, .btn-chat-nav {
+  box-shadow: none;
+}
+.whycard, .step2, .frmcard {
+  box-shadow: none;
+}
