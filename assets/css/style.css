@@ -3223,3 +3223,28 @@ body {
 .whycard, .step2, .frmcard {
   box-shadow: none;
 }
+
+/* ===== Anti desain AI: tegas, datar, sudut kecil, garis jelas ===== */
+.ptile, .pcard, .gph, .whycard, .step2, .frmcard, .ukuran-item,
+.varian-row, .drop, .dpnote {
+  border-radius: 6px;
+}
+.btn-cta, .btn-pesan, .btn-katalog, .btn-big, .btn-chat-nav,
+.chip-pilih span, .ptile-pesan {
+  border-radius: 6px;
+}
+.fld input, .fld select, .fld textarea {
+  border-radius: 6px;
+}
+.whycard, .pcard, .ukuran-item, .varian-row {
+  border: 2px solid var(--gelap);
+}
+.step2:hover, .pcard:hover, .ptile:hover,
+.btn-cta:hover, .btn-pesan:hover, .btn-katalog:hover,
+.btn-big:hover, .btn-chat-nav:hover {
+  transform: none;
+  box-shadow: none;
+}
+.gph:hover img, .pcard:hover img, .ptile.photo:hover img {
+  transform: none;
+}
