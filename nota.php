@@ -145,7 +145,7 @@ function nilaiNota(?array $pesanan, string $kunci, string $cadangan = '[...]'): 
           <span class="amt"><?= $pesanan && (int) $pesanan['total_harga'] > 0 ? rupiah((int) $pesanan['total_harga']) : '-' ?></span>
         </div>
         <div class="payrow">
-          <span>DP 50% Dibayar</span>
+          <span>DP Dibayar</span>
           <span class="amt"><?= $pesanan ? rupiah((int) $pesanan['uang_muka']) : 'Rp [nominal]' ?></span>
         </div>
         <div class="payrow sisa">
