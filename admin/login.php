@@ -18,6 +18,9 @@ if (sudahLogin()) {
 $pesanError = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrfCek();
+    if (($_SESSION['login_gagal'] ?? 0) >= 5 && time() < ($_SESSION['login_kunci'] ?? 0)) {
+        $pesanError = 'Terlalu banyak percobaan. Coba lagi 5 menit lagi.';
+    } else {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
@@ -30,14 +33,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($admin && password_verify($password, $admin['password'])) {
             session_regenerate_id(true);
+            unset($_SESSION['login_gagal'], $_SESSION['login_kunci']);
             $_SESSION['admin_id'] = (int) $admin['id'];
             $_SESSION['admin_nama'] = $admin['nama'];
             header('Location: ' . BASE_URL . '/admin/index.php');
             exit;
         }
+        $_SESSION['login_gagal'] = ($_SESSION['login_gagal'] ?? 0) + 1;
+        if ($_SESSION['login_gagal'] >= 5) $_SESSION['login_kunci'] = time() + 300;
         $pesanError = 'Username atau kata sandi salah.';
     } catch (PDOException $e) {
         $pesanError = 'Database belum siap. Impor database/schema.sql dulu.';
+    }
     }
 }
 ?>
