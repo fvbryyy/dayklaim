@@ -48,7 +48,7 @@ $produkTerpilih = $produkTerpilih ?? '';
     </div>
     <div class="fld">
       <label for="deadline">Deadline</label>
-      <input type="text" id="deadline" name="deadline" placeholder="dd/mm/yyyy">
+      <input type="date" id="deadline" name="deadline">
     </div>
     <div class="fld full">
       <label for="catatan">Detail Ukuran &amp; Catatan</label>

@@ -39,6 +39,8 @@ $faq = [
     ['Minimal pemesanan berapa pcs?', 'Minimal 12 pcs per desain. Untuk jumlah khusus, konsultasikan dulu via WhatsApp.'],
     ['Berapa DP yang harus dibayar?', 'DP 50% dari total harga. Produksi dimulai setelah detail pesanan disepakati dan DP diterima, sisanya dilunasi saat ambil/kirim.'],
     ['Bagaimana cara melacak pesanan saya?', 'Setelah pesan, Anda menerima tautan e-nota. Buka tautan itu kapan saja untuk melihat status pesanan, tanpa perlu login.'],
+    ['Tautan e-nota saya hilang, bagaimana?', 'Chat admin lewat WhatsApp dan sebutkan nama serta nomor WhatsApp saat pesan, tautan e-nota akan dikirim ulang.'],
+    ['Bisa dikirim ke luar kota?', 'Bisa. Pesanan selesai bisa diambil langsung di Pringgading, Guwosari, Pajangan, Bantul, atau dikirim — ongkir dan ekspedisi dibahas saat konsultasi WhatsApp.'],
     ['Apakah bisa konsultasi dulu sebelum pesan?', 'Bisa. Klik tombol Chat Sekarang untuk konsultasi via WhatsApp &mdash; gratis, tanpa ribet.'],
 ];
 

@@ -4595,3 +4595,12 @@ body {
   font-size: 14px;
   border-radius: inherit;
 }
+
+/* Tombol chat tetap muncul di navbar mobile */
+@media (max-width: 768px) {
+  .btn-chat-nav {
+    display: inline-flex !important;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
