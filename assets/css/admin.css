@@ -1293,3 +1293,19 @@ body {
   .smenu a.out { margin-top: 0; color: rgba(255,255,255,.88); }
   .smenu a.out:hover { color: #fff; }
 }
+
+/* Pratinjau foto terpilih di area upload */
+.drop .pratinjau-foto {
+  display: block;
+  max-width: 240px;
+  max-height: 170px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 auto 12px;
+}
+.drop.ada-foto {
+  border-color: var(--merah, #C62828);
+  padding: 20px;
+}
