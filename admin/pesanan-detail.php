@@ -3,12 +3,6 @@
 // Halaman Detail Pesanan (admin) — Slot C
 // Rincian satu pesanan: data pelanggan, pembayaran, tautan
 // e-nota, dan tombol WhatsApp ke pelanggan.
-// TODO Slot C (belum dikerjakan di branch desain):
-//   1. Form ubah status -> update pesanan + catat riwayat_status.
-//   2. Form catat pembayaran (DP/pelunasan) -> uang_muka,
-//      sisa_bayar dihitung ulang.
-//   3. Keduanya wajib csrfCek() di awal proses. Lihat KEAMANAN.md.
-// ============================================================
 require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/functions.php';
 require_once __DIR__ . '/../app/auth.php';
@@ -34,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pesanan) {
     if (!in_array($statusBaru, $statusBoleh, true)) $statusBaru = $pesanan['status'];
     $total = max(0, (int) ($_POST['total_harga'] ?? $pesanan['total_harga']));
     $dp = max(0, (int) ($_POST['uang_muka'] ?? $pesanan['uang_muka']));
+    if ($total > 0 && $dp > $total) $dp = $total; // DP tidak melebihi total
     $alamat = trim($_POST['alamat'] ?? $pesanan['alamat']);
     db()->prepare(
         'UPDATE pesanan SET status = :status, total_harga = :total, uang_muka = :dp,
@@ -192,7 +187,15 @@ require __DIR__ . '/../templates/admin-header.php';
 
 <!-- ===== Aksi: e-nota & WhatsApp pelanggan ===== -->
 <div class="card">
-  <h3>TAUTAN E-NOTA</h3>
+  <?php if (!empty($pesanan['file_desain'])): ?>
+  <div class="acard">
+    <h3>FILE DESAIN</h3>
+    <p><a href="<?= BASE_URL ?>/assets/uploads/<?= e($pesanan['file_desain']) ?>" target="_blank" rel="noopener">Lihat / unduh file desain pelanggan</a></p>
+  </div>
+  <?php endif; ?>
+
+  <div class="acard">
+    <h3>TAUTAN E-NOTA</h3>
   <p class="csub" style="word-break:break-all"><?= e($tautanNota) ?></p>
   <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
     <a class="btn-dark" href="<?= e($tautanNota) ?>" target="_blank" rel="noopener">LIHAT E-NOTA</a>

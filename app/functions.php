@@ -228,7 +228,10 @@ function validasiPesanan(array $post): array
     if ($data['deadline'] !== '') {
         $t = strtotime($data['deadline']);
         if ($t === false) $error[] = 'Deadline tidak valid.';
-        else $data['deadline'] = date('Y-m-d', $t);
+        else {
+            $data['deadline'] = date('Y-m-d', $t);
+            if ($data['deadline'] < date('Y-m-d')) $error[] = 'Deadline tidak boleh tanggal yang sudah lewat.';
+        }
     }
     return [$data, $error];
 }

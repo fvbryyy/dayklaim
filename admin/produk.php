@@ -4,9 +4,6 @@
 // Satu halaman sesuai desain v21: tabel produk di atas,
 // grid galeri di bawah. Menu sidebar "Galeri" membuka
 // admin/galeri.php yang menampilkan bagian galerinya saja.
-// TODO Slot D: CRUD produk + unggah foto (validasi ekstensi
-// dan ukuran, simpan ke assets/uploads/). Lihat KEAMANAN.md.
-// ============================================================
 require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/functions.php';
 require_once __DIR__ . '/../app/auth.php';

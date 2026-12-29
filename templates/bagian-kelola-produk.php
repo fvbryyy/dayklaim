@@ -1,7 +1,6 @@
 <?php
 // Bagian "Kelola Produk" (desain v21) — dipakai admin/produk.php.
 // Mengharapkan $daftarProduk (baris tabel produk) dari halaman pemanggil.
-// TODO Slot D: tombol TAMBAH PRODUK, Edit, Hapus belum tersambung proses CRUD.
 ?>
 <div class="chead">
   <div><div class="ctitle">KELOLA PRODUK</div></div>

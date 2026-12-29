@@ -3,9 +3,6 @@
 // Halaman Kelola Galeri (admin) — Slot D
 // Menampilkan bagian galeri saja (markup sama dengan bagian
 // bawah admin/produk.php, lewat template bersama).
-// TODO Slot D: unggah/hapus foto galeri (validasi ekstensi
-// dan ukuran, simpan ke assets/uploads/). Lihat KEAMANAN.md.
-// ============================================================
 require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/functions.php';
 require_once __DIR__ . '/../app/auth.php';

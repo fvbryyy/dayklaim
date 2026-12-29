@@ -4,15 +4,6 @@
 // Pelanggan mengisi form, lalu diarahkan ke WhatsApp admin
 // dan menerima tautan e-nota sebagai tanda terima.
 //
-// TODO Slot B (proses simpan, belum dikerjakan di branch desain):
-//   1. Validasi isian (nama, no WhatsApp, jumlah minimal 12).
-//   2. Simpan ke tabel pesanan (sumber 'web'), buat token + token2
-//      memakai buatToken(), catat riwayat_status 'baru'.
-//   3. Tampilkan tautan e-nota (nota.php?token=...&token2=...)
-//      dan tombol WhatsApp ke WA_ADMIN memakai tautanWa().
-//   4. Upload desain: validasi ekstensi (jpg/png/pdf), simpan ke
-//      assets/uploads/ dengan nama acak. Lihat KEAMANAN.md.
-// ============================================================
 require_once __DIR__ . '/app/config.php';
 require_once __DIR__ . '/app/functions.php';
 

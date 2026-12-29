@@ -1,7 +1,6 @@
 <?php
 // Bagian "Kelola Galeri" (desain v21) — dipakai admin/produk.php
 // dan admin/galeri.php. Mengharapkan $daftarGaleri dari pemanggil.
-// TODO Slot D: tombol UPLOAD belum tersambung proses unggah foto.
 ?>
 <div class="chead" style="margin-top:36px">
   <div><div class="ctitle">KELOLA GALERI</div></div>

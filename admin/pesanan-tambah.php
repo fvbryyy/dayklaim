@@ -5,13 +5,6 @@
 // langsung. Form sama seperti pesan.php, ditambah sumber
 // pesanan dan pembayaran DP.
 //
-// TODO Slot D (proses simpan, belum dikerjakan di branch desain):
-//   1. csrfCek() + validasi isian (jumlah minimal 12).
-//   2. Simpan ke tabel pesanan (sumber 'manual'), buat token +
-//      token2, catat riwayat_status 'baru', uang_muka dari DP,
-//      sisa_bayar = total_harga - uang_muka.
-//   3. Tampilkan tautan e-nota untuk dikirim admin ke pelanggan.
-// ============================================================
 require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/functions.php';
 require_once __DIR__ . '/../app/auth.php';
