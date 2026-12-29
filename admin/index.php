@@ -17,7 +17,7 @@ $daftarDeadline = [];
 try {
     // Pesanan aktif = belum selesai dan belum diambil/dikirim.
     $stmt = db()->prepare(
-        "SELECT COUNT(*) FROM pesanan WHERE status NOT IN ('selesai', 'diambil')"
+        "SELECT COUNT(*) FROM pesanan WHERE status NOT IN ('selesai', 'diambil', 'ditolak')"
     );
     $stmt->execute();
     $pesananAktif = (int) $stmt->fetchColumn();
@@ -25,7 +25,7 @@ try {
     // Deadline dalam 3 hari ke depan (termasuk yang sudah lewat).
     $stmt = db()->prepare(
         "SELECT COUNT(*) FROM pesanan
-         WHERE status NOT IN ('selesai', 'diambil')
+         WHERE status NOT IN ('selesai', 'diambil', 'ditolak')
            AND deadline IS NOT NULL
            AND deadline <= DATE_ADD(CURDATE(), INTERVAL 3 DAY)"
     );
@@ -42,7 +42,7 @@ try {
 
     $stmt = db()->prepare(
         "SELECT * FROM pesanan
-         WHERE status NOT IN ('selesai', 'diambil')
+         WHERE status NOT IN ('selesai', 'diambil', 'ditolak')
          ORDER BY deadline IS NULL, deadline ASC
          LIMIT 5"
     );

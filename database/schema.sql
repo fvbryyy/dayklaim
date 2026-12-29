@@ -48,7 +48,7 @@ CREATE TABLE pesanan (
   file_desain VARCHAR(255) DEFAULT '',
   deadline DATE NULL,
   sumber ENUM('web','manual') NOT NULL DEFAULT 'web',
-  status ENUM('baru','dikonfirmasi','diproduksi','selesai','diambil') NOT NULL DEFAULT 'baru',
+  status ENUM('baru','dikonfirmasi','diproduksi','selesai','diambil','ditolak') NOT NULL DEFAULT 'baru',
   total_harga INT NOT NULL DEFAULT 0,
   uang_muka INT NOT NULL DEFAULT 0,
   sisa_bayar INT NOT NULL DEFAULT 0,

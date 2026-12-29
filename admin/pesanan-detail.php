@@ -30,7 +30,7 @@ try {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pesanan) {
     csrfCek();
     $statusBaru = $_POST['status'] ?? $pesanan['status'];
-    $statusBoleh = ['baru', 'dikonfirmasi', 'diproduksi', 'selesai', 'diambil'];
+    $statusBoleh = ['baru', 'dikonfirmasi', 'diproduksi', 'selesai', 'diambil', 'ditolak'];
     if (!in_array($statusBaru, $statusBoleh, true)) $statusBaru = $pesanan['status'];
     $total = max(0, (int) ($_POST['total_harga'] ?? $pesanan['total_harga']));
     $dp = max(0, (int) ($_POST['uang_muka'] ?? $pesanan['uang_muka']));
@@ -164,7 +164,7 @@ require __DIR__ . '/../templates/admin-header.php';
       <div class="fld">
         <label for="status">Status Pesanan</label>
         <select id="status" name="status">
-          <?php foreach (['baru', 'dikonfirmasi', 'diproduksi', 'selesai', 'diambil'] as $st): ?>
+          <?php foreach (['baru', 'dikonfirmasi', 'diproduksi', 'selesai', 'diambil', 'ditolak'] as $st): ?>
           <option value="<?= $st ?>"<?= $pesanan['status'] === $st ? ' selected' : '' ?>><?= e(labelStatus($st)) ?></option>
           <?php endforeach; ?>
         </select>

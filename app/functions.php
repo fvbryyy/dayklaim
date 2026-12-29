@@ -55,6 +55,7 @@ function labelStatus(string $status): string
         'diproduksi'   => 'Diproduksi',
         'selesai'      => 'Selesai',
         'diambil'      => 'Diambil / Dikirim',
+        'ditolak'      => 'Ditolak',
     ][$status] ?? $status;
 }
 
@@ -133,6 +134,7 @@ function pillStatus(string $status): string
         'diproduksi'   => 'red',
         'selesai'      => 'dark',
         'diambil'      => 'dark',
+        'ditolak'      => 'red',
     ][$status] ?? 'line';
 }
 
