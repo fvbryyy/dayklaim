@@ -203,7 +203,8 @@ document.querySelectorAll('.drop input[type="file"]').forEach(function (input) {
 
 // Cegah klik dobel pada tombol kirim form
 document.querySelectorAll('form').forEach(function (form) {
-  form.addEventListener('submit', function () {
+  form.addEventListener('submit', function (event) {
+    if (event.defaultPrevented) return;
     var tombol = form.querySelector('button[type="submit"]');
     if (tombol) {
       tombol.disabled = true;
