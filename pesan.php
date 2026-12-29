@@ -20,6 +20,23 @@ require_once __DIR__ . '/app/functions.php';
 // Produk terpilih bila datang dari tombol PESAN di halaman Produk.
 $produkTerpilih = $_GET['produk'] ?? '';
 
+
+// --- Proses kirim form: simpan pesanan, tampilkan e-nota + WhatsApp ---
+$pesananBaru = null;
+$errorForm = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrfCek();
+    [$dataForm, $errorForm] = validasiPesanan($_POST);
+    if (!$errorForm) {
+        try {
+            $fileDesain = unggahFile($_FILES['desain'] ?? [], ['jpg', 'jpeg', 'png', 'pdf']);
+            $pesananBaru = simpanPesanan($dataForm, 'web', $fileDesain);
+        } catch (RuntimeException | PDOException $e) {
+            $errorForm[] = $e instanceof RuntimeException ? $e->getMessage() : 'Pesanan gagal disimpan, coba lagi.';
+        }
+    }
+}
+
 $judulHalaman = 'Formulir Pemesanan';
 $halamanAktif = 'pesan';
 require __DIR__ . '/templates/header.php';
@@ -30,9 +47,30 @@ require __DIR__ . '/templates/header.php';
   <h1>FORMULIR <span class="red">PEMESANAN</span></h1>
 </section>
 
+
+<?php if ($pesananBaru): ?>
+<section class="frmsec">
+  <div class="frmcard" style="text-align:center">
+    <h2>Pesanan diterima</h2>
+    <p>Terima kasih, <?= e($pesananBaru['nama_pelanggan']) ?>. Pesanan <?= e($pesananBaru['jenis_produk']) ?>
+       <?= (int) $pesananBaru['jumlah'] ?> pcs sudah tercatat dengan status <b>Baru</b>.</p>
+    <p>Simpan tautan e-nota ini untuk memantau status pesananmu:</p>
+    <p><a href="<?= e(tautanNota($pesananBaru)) ?>"><?= e(tautanNota($pesananBaru)) ?></a></p>
+    <p>Lanjut konsultasi desain, bahan, dan harga lewat WhatsApp:</p>
+    <a class="btn-big" style="display:inline-block;text-decoration:none"
+       href="<?= e(tautanWa(WA_ADMIN, 'Halo Dayklaim, saya ' . $pesananBaru['nama_pelanggan'] . '. Saya baru pesan ' . $pesananBaru['jenis_produk'] . ' ' . $pesananBaru['jumlah'] . ' pcs lewat website. Ini e-nota saya: ' . tautanNota($pesananBaru) . ' Mau konsultasi desain dan bahan.')) ?>"
+       target="_blank" rel="noopener">KONSULTASI VIA WHATSAPP</a>
+  </div>
+</section>
+<?php else: ?>
 <!-- ===== Form pemesanan ===== -->
 <section class="frmsec">
   <div class="frmcard">
+    <?php if ($errorForm): ?>
+      <div class="dpnote" style="border-color:#E30016">
+        <?php foreach ($errorForm as $err): ?><div><?= e($err) ?></div><?php endforeach; ?>
+      </div>
+      <?php endif; ?>
     <form method="post" action="<?= BASE_URL ?>/pesan.php" enctype="multipart/form-data" data-konfirmasi>
       <?= csrfField() ?>
       <div class="fgrid">
@@ -47,5 +85,7 @@ require __DIR__ . '/templates/header.php';
     </form>
   </div>
 </section>
+
+<?php endif; ?>
 
 <?php require __DIR__ . '/templates/footer.php'; ?>
