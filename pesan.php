@@ -62,10 +62,18 @@ require __DIR__ . '/templates/header.php';
 <script>
 document.getElementById('btnSalin').addEventListener('click', function () {
   var input = document.getElementById('tautanNota');
+  var tombol = document.getElementById('btnSalin');
+  input.focus();
   input.select();
-  navigator.clipboard.writeText(input.value).then(function () {
-    document.getElementById('btnSalin').textContent = 'Tersalin';
-  });
+  input.setSelectionRange(0, input.value.length);
+  function berhasil() { tombol.textContent = 'Tersalin'; }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(input.value).then(berhasil, function () {
+      document.execCommand('copy'); berhasil();
+    });
+  } else {
+    document.execCommand('copy'); berhasil();
+  }
 });
 </script>
 <?php else: ?>
