@@ -73,6 +73,8 @@ require __DIR__ . '/templates/header.php';
           <?= e($produk['deskripsi'] ?: 'Harga menyesuaikan bahan & jumlah.') ?>
           <?php if ((int) $produk['harga_mulai'] > 0): ?>
           <br>Mulai dari <strong><?= rupiah((int) $produk['harga_mulai']) ?></strong>
+          <?php elseif (isset(HARGA_PRODUK[$produk['nama']])): ?>
+          <br><strong><?= e(HARGA_PRODUK[$produk['nama']]) ?></strong> / pcs
           <?php endif; ?>
         </p>
         <a class="pesan" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">PESAN</a>
