@@ -44,18 +44,6 @@ try {
 // Kategori galeri tetap, mengikuti produk Dayklaim. Kategori yang
 // belum ada fotonya ditampilkan tile placeholder "Foto menyusul".
 $daftarKategori = ['Kaos', 'Kemeja', 'Jaket', 'Polo', 'Jersey', 'Lainnya'];
-if (!$daftarFoto) {
-    for ($i = 1; $i <= 9; $i++) {
-        $daftarFoto[] = [
-            'judul' => 'Dokumentasi produksi',
-            'kategori' => 'Kaos',
-            'foto' => "assets/img/produksi/produksi-$i.webp",
-        ];
-    }
-    if ($kategoriTerpilih !== '' && $kategoriTerpilih !== 'Kaos') {
-        $daftarFoto = [];
-    }
-}
 
 $judulHalaman = 'Galeri';
 $halamanAktif = 'galeri';

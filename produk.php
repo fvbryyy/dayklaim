@@ -24,14 +24,6 @@ try {
     $daftarProduk = []; // database belum diimpor -> pakai katalog bawaan
 }
 
-// Katalog bawaan bila tabel produk masih kosong, supaya halaman
-// tetap menampilkan delapan produk desain v21 dengan foto katalog
-// asli. Begitu admin mengisi tabel produk, data database yang tampil.
-if (!$daftarProduk) {
-    foreach (PILIHAN_PRODUK as $namaProduk) {
-        $daftarProduk[] = ['nama' => $namaProduk, 'deskripsi' => '', 'harga_mulai' => 0, 'foto' => ''];
-    }
-}
 
 $judulHalaman = 'Produk';
 $halamanAktif = 'produk';

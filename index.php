@@ -63,21 +63,6 @@ try {
     $produkBeranda = [];
     $galeriBeranda = [];
 }
-// Cadangan bila tabel masih kosong (foto katalog asli dari Drive).
-if (!$produkBeranda) {
-    $produkBeranda = [
-        ['nama' => 'Kaos', 'foto' => 'assets/img/katalog/kaos.webp'],
-        ['nama' => 'Kemeja', 'foto' => 'assets/img/katalog/kemeja-corsa.webp'],
-        ['nama' => 'Jaket', 'foto' => 'assets/img/katalog/hoodie.webp'],
-    ];
-}
-if (!$galeriBeranda) {
-    $galeriBeranda = [
-        ['judul' => 'Kaos', 'foto' => 'assets/img/katalog/kaos.webp'],
-        ['judul' => 'Kemeja', 'foto' => 'assets/img/katalog/kemeja-corsa.webp'],
-        ['judul' => 'Hoodie', 'foto' => 'assets/img/katalog/hoodie.webp'],
-    ];
-}
 
 $judulHalaman = 'Beranda';
 $halamanAktif = 'beranda';
