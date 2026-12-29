@@ -122,15 +122,27 @@ function nilaiNota(?array $pesanan, string $kunci, string $cadangan = '[...]'): 
           </div>
           <?php endforeach; ?>
         </div>
-        <?php // TODO Slot B: tampilkan tanggal tiap perubahan status dari $riwayat bila diinginkan. ?>
+        <?php if ($riwayat): ?>
+        <div style="margin-top:16px">
+          <?php foreach ($riwayat as $r): ?>
+          <div class="payrow">
+            <span><?= e(labelStatus($r['status'])) ?></span>
+            <span class="amt"><?= e(tanggalIndo($r['waktu'])) ?></span>
+          </div>
+          <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
       </div>
 
       <!-- ===== Pembayaran ===== -->
       <div class="nsec">
         <h3>PEMBAYARAN</h3>
+        <?php if ($pesanan && (int) $pesanan['total_harga'] === 0): ?>
+        <p>Harga belum disepakati — dibahas saat konsultasi WhatsApp, lalu tampil di sini.</p>
+        <?php endif; ?>
         <div class="payrow total">
           <span>Total</span>
-          <span class="amt"><?= $pesanan ? rupiah((int) $pesanan['total_harga']) : 'Rp [nominal]' ?></span>
+          <span class="amt"><?= $pesanan && (int) $pesanan['total_harga'] > 0 ? rupiah((int) $pesanan['total_harga']) : '-' ?></span>
         </div>
         <div class="payrow">
           <span>DP 50% Dibayar</span>
