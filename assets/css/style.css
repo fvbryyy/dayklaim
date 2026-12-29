@@ -4629,3 +4629,9 @@ body {
 /* Tombol PESAN tidak keluar kartu */
 .pcard .pesan { padding: 11px 20px; font-size: 14px; }
 .pcard .bd { overflow: hidden; }
+
+/* Harga dan tombol Pesan sejajar, jarak huruf seperti teks chat */
+.pcard .pesan { margin-top: 0; letter-spacing: .2px; }
+
+/* Lengkung kartu produk mengikuti tombol Pesan (tinggi 44px -> radius 22px) */
+.pcard { border-radius: 22px; }
