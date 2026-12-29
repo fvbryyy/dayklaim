@@ -41,6 +41,7 @@ $faq = [
     ['Bagaimana cara melacak pesanan saya?', 'Setelah pesan, Anda menerima tautan e-nota. Buka tautan itu kapan saja untuk melihat status pesanan, tanpa perlu login.'],
     ['Tautan e-nota saya hilang, bagaimana?', 'Chat admin lewat WhatsApp dan sebutkan nama serta nomor WhatsApp saat pesan, tautan e-nota akan dikirim ulang.'],
     ['Bisa dikirim ke luar kota?', 'Bisa. Pesanan selesai bisa diambil langsung di Pringgading, Guwosari, Pajangan, Bantul, atau dikirim — ongkir dan ekspedisi dibahas saat konsultasi WhatsApp.'],
+    ['Ada promo apa saja?', 'Promo cashback untuk order minimum 50 pcs. Detail cashback dibahas saat konsultasi WhatsApp.'],
     ['Apakah bisa konsultasi dulu sebelum pesan?', 'Bisa. Klik tombol Chat Sekarang untuk konsultasi via WhatsApp &mdash; gratis, tanpa ribet.'],
 ];
 
@@ -106,6 +107,11 @@ require __DIR__ . '/templates/header.php';
 <!-- ===== Marquee produk (berjalan pelan, isi digandakan supaya nyambung) ===== -->
 <div class="marquee">
   <div class="marquee-track"><span>KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span><span aria-hidden="true">KAOS<b>•</b>KEMEJA<b>•</b>JAKET<b>•</b>CORSA<b>•</b>POLO<b>•</b>MAKLOON<b>•</b>DTF<b>•</b>JERSEY<b>•</b>FLAG<b>•</b>STIKER<b>•</b></span></div>
+</div>
+
+<!-- ===== Promo cashback ===== -->
+<div style="background:#E30016;color:#fff;text-align:center;padding:14px 20px;font-weight:700">
+  Promo cashback untuk order minimum 50 pcs
 </div>
 
 <!-- ===== Custom produk (data dari tabel produk) ===== -->
