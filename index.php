@@ -178,7 +178,6 @@ require __DIR__ . '/templates/header.php';
     <?php foreach ($produksi as [$berkas, $label]): ?>
     <div class="gph">
       <img src="<?= BASE_URL ?>/assets/img/<?= e($berkas) ?>" alt="<?= strip_tags($label) ?>">
-      <span><?= $label ?></span>
     </div>
     <?php endforeach; ?>
   </div>

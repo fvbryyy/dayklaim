@@ -94,7 +94,6 @@ require __DIR__ . '/templates/header.php';
       <?php else: ?>
       <div class="ty <?= kelasTile($i) ?>"><span><?= e(strtoupper($foto['judul'])) ?></span></div>
       <?php endif; ?>
-      <span><?= e($foto['judul']) ?></span>
     </div>
     <?php endforeach; ?>
   </div>
