@@ -4625,3 +4625,7 @@ body {
   min-height: 44px;
   box-sizing: border-box;
 }
+
+/* Tombol PESAN tidak keluar kartu */
+.pcard .pesan { padding: 11px 20px; font-size: 14px; }
+.pcard .bd { overflow: hidden; }
