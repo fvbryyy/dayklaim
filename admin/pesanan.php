@@ -65,7 +65,6 @@ require __DIR__ . '/../templates/admin-header.php';
     <?php endforeach; ?>
   </select>
   <a class="btn-dark" href="<?= BASE_URL ?>/admin/pesanan-tambah.php">INPUT MANUAL</a>
-  <a class="btn-red" href="<?= BASE_URL ?>/admin/export.php">EKSPOR EXCEL</a>
 </form>
 
 <!-- ===== Tabel pesanan (desktop) / kartu bertumpuk (mobile) ===== -->
