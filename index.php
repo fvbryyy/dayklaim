@@ -120,12 +120,12 @@ require __DIR__ . '/templates/header.php';
     <a class="ptile photo" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">
       <img src="<?= e(urlFoto($fotoProduk, '/assets/img/katalog/kaos.webp')) ?>" alt="<?= e($produk['nama']) ?>">
       <span><?= e(strtoupper($produk['nama'])) ?></span>
-      <em class="ptile-pesan">PESAN</em>
+      <em class="ptile-pesan">Pesan</em>
     </a>
       <?php else: ?>
     <a class="ptile <?= kelasTile($i) ?>" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">
       <span><?= e(strtoupper($produk['nama'])) ?></span>
-      <em class="ptile-pesan">PESAN</em>
+      <em class="ptile-pesan">Pesan</em>
     </a>
       <?php endif; ?>
     <?php endforeach; ?>

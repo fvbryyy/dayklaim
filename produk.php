@@ -78,7 +78,7 @@ require __DIR__ . '/templates/header.php';
           <?php else: ?>
           <span></span>
           <?php endif; ?>
-          <a class="pesan" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">PESAN</a>
+          <a class="pesan" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">Pesan</a>
         </div>
       </div>
     </div>
