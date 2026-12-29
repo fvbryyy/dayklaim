@@ -50,18 +50,33 @@ require __DIR__ . '/templates/header.php';
 
 <?php if ($pesananBaru): ?>
 <section class="frmsec">
-  <div class="frmcard" style="text-align:center">
-    <h2>Pesanan diterima</h2>
-    <p>Terima kasih, <?= e($pesananBaru['nama_pelanggan']) ?>. Pesanan <?= e($pesananBaru['jenis_produk']) ?>
+  <div class="frmcard" style="text-align:center;max-width:640px;margin:0 auto;padding:44px 40px">
+    <div style="width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#E30016;color:#fff;font-size:32px;line-height:64px;font-weight:800">&#10003;</div>
+    <h2 style="margin:0 0 10px">Pesanan diterima</h2>
+    <p style="margin:0 0 24px">Terima kasih, <?= e($pesananBaru['nama_pelanggan']) ?>. Pesanan <?= e($pesananBaru['jenis_produk']) ?>
        <?= (int) $pesananBaru['jumlah'] ?> pcs sudah tercatat dengan status <b>Baru</b>.</p>
-    <p>Simpan tautan e-nota ini untuk memantau status pesananmu:</p>
-    <p><a href="<?= e(tautanNota($pesananBaru)) ?>"><?= e(tautanNota($pesananBaru)) ?></a></p>
-    <p>Lanjut konsultasi desain, bahan, dan harga lewat WhatsApp:</p>
-    <a class="btn-big" style="display:inline-block;text-decoration:none"
+    <p style="margin:0 0 8px;font-weight:700">Simpan tautan e-nota ini untuk memantau status pesananmu</p>
+    <div style="display:flex;gap:8px;margin:0 0 24px">
+      <input type="text" id="tautanNota" readonly value="<?= e(tautanNota($pesananBaru)) ?>"
+             style="flex:1;min-width:0;padding:12px 14px;border:1px solid #e4e4e4;border-radius:8px;font-size:13px">
+      <button type="button" id="btnSalin"
+              style="padding:12px 20px;border:0;border-radius:8px;background:#141414;color:#fff;font-weight:700;cursor:pointer">Salin</button>
+    </div>
+    <a class="btn-big" style="display:block;text-decoration:none;text-align:center"
        href="<?= e(tautanWa(WA_ADMIN, 'Halo Dayklaim, saya ' . $pesananBaru['nama_pelanggan'] . '. Saya baru pesan ' . $pesananBaru['jenis_produk'] . ' ' . $pesananBaru['jumlah'] . ' pcs lewat website. Ini e-nota saya: ' . tautanNota($pesananBaru) . ' Mau konsultasi desain dan bahan.')) ?>"
-       target="_blank" rel="noopener">KONSULTASI VIA WHATSAPP</a>
+       target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+    <p style="margin:16px 0 0;font-size:14px;color:#666">Produksi dimulai setelah desain, bahan, dan harga disepakati di WhatsApp dan DP 50% diterima.</p>
   </div>
 </section>
+<script>
+document.getElementById('btnSalin').addEventListener('click', function () {
+  var input = document.getElementById('tautanNota');
+  input.select();
+  navigator.clipboard.writeText(input.value).then(function () {
+    document.getElementById('btnSalin').textContent = 'Tersalin';
+  });
+});
+</script>
 <?php else: ?>
 <!-- ===== Form pemesanan ===== -->
 <section class="frmsec">
