@@ -25,6 +25,6 @@ $halamanAktif = $halamanAktif ?? '';
     <a href="<?= BASE_URL ?>/galeri.php"<?= $halamanAktif === 'galeri' ? ' class="active"' : '' ?>>Galeri</a>
     <a href="<?= BASE_URL ?>/pesan.php"<?= $halamanAktif === 'pesan' ? ' class="active"' : '' ?>>Pesan</a>
   </nav>
-  <button class="btn-menu-mobile" type="button" aria-label="Buka menu">&#9776;</button>
   <a class="btn-chat-nav" href="<?= e(tautanWa(WA_ADMIN, 'Halo Dayklaim, saya mau konsultasi pesanan.')) ?>" target="_blank" rel="noopener">Chat Sekarang</a>
+  <button class="btn-menu-mobile" type="button" aria-label="Buka menu">&#9776;</button>
 </header>
