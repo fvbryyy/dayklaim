@@ -65,10 +65,10 @@ require __DIR__ . '/templates/header.php';
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px">
           <?php if (!empty($produk['harga_label'])): ?>
           <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= e($produk['harga_label']) ?></strong>
-          <?php elseif ((int) $produk['harga_mulai'] > 0): ?>
-          <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= rupiah((int) $produk['harga_mulai']) ?></strong>
           <?php elseif (isset(HARGA_PRODUK[$produk['nama']])): ?>
           <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= e(HARGA_PRODUK[$produk['nama']]) ?></strong>
+          <?php elseif ((int) $produk['harga_mulai'] > 0): ?>
+          <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= rupiah((int) $produk['harga_mulai']) ?></strong>
           <?php else: ?>
           <span></span>
           <?php endif; ?>
