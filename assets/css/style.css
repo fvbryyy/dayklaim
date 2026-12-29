@@ -4635,3 +4635,23 @@ body {
 
 /* Lengkung kartu produk mengikuti tombol Pesan (tinggi 44px -> radius 22px) */
 .pcard { border-radius: 22px; }
+
+/* Mobile: chat navbar hilang, ganti tombol WA melayang */
+.wa-melayang { display: none; }
+@media (max-width: 768px) {
+  .btn-chat-nav { display: none !important; }
+  .wa-melayang {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    box-shadow: 0 6px 18px rgba(0,0,0,.28);
+    z-index: 999;
+  }
+}
