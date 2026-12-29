@@ -80,7 +80,7 @@ require __DIR__ . '/../templates/admin-header.php';
     <table class="tbl">
       <tr>
         <th>Deadline</th><th>Pelanggan</th><th>Produk</th>
-        <th>Jumlah</th><th>Status</th><th>Bayar</th>
+        <th>Jumlah</th><th>Status</th><th>Bayar</th><th>Aksi</th>
       </tr>
       <?php foreach ($daftarPesanan as $pesanan): ?>
         <?php [$labelBayar, $kelasBayar] = pillBayar($pesanan); ?>
@@ -97,6 +97,20 @@ require __DIR__ . '/../templates/admin-header.php';
         <td><?= (int) $pesanan['jumlah'] ?> pcs</td>
         <td><span class="pill <?= pillStatus($pesanan['status']) ?>"><?= e(labelStatus($pesanan['status'])) ?></span></td>
         <td><span class="pill <?= $kelasBayar ?>"><?= e($labelBayar) ?></span></td>
+        <td style="white-space:nowrap">
+          <?php if ($pesanan['status'] === 'baru'): ?>
+          <form method="post" action="<?= BASE_URL ?>/admin/pesanan-detail.php?id=<?= (int) $pesanan['id'] ?>" style="display:inline">
+            <?= csrfField() ?>
+            <input type="hidden" name="status" value="dikonfirmasi">
+            <input type="hidden" name="total_harga" value="<?= (int) $pesanan['total_harga'] ?>">
+            <input type="hidden" name="uang_muka" value="<?= (int) $pesanan['uang_muka'] ?>">
+            <input type="hidden" name="alamat" value="<?= e($pesanan['alamat'] ?? '') ?>">
+            <button type="submit" style="padding:8px 16px;border:0;border-radius:8px;background:#E30016;color:#fff;font-weight:700;cursor:pointer">ACC</button>
+          </form>
+          <?php endif; ?>
+          <a href="<?= BASE_URL ?>/admin/pesanan-detail.php?id=<?= (int) $pesanan['id'] ?>"
+             style="display:inline-block;padding:8px 16px;border:1px solid #e4e4e4;border-radius:8px;color:#141414;font-weight:700;text-decoration:none">Detail</a>
+        </td>
       </tr>
       <?php endforeach; ?>
     </table>
