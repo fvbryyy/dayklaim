@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Input Pesanan Manual (admin) — Slot D
+// Halaman Input Pesanan Manual (admin)
 // Mencatat pesanan dari WhatsApp, telepon, atau datang
 // langsung. Form sama seperti pesan.php, ditambah sumber
 // pesanan dan pembayaran DP.

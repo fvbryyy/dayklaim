@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Ekspor Pesanan ke Excel (admin) — Slot D
+// Ekspor Pesanan ke Excel (admin)
 // Mengunduh seluruh pesanan sebagai file CSV yang bisa
 // dibuka Microsoft Excel. Hanya admin yang sudah login.
 // ============================================================

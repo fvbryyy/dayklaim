@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Kelola Galeri (admin) — Slot D
+// Halaman Kelola Galeri (admin)
 // Menampilkan bagian galeri saja (markup sama dengan bagian
 // bawah admin/produk.php, lewat template bersama).
 require_once __DIR__ . '/../app/config.php';

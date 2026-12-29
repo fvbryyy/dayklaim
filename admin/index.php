@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Dasbor Admin — Slot C
+// Halaman Dasbor Admin
 // Ringkasan pesanan aktif, deadline dekat, pesanan bulan ini,
 // dan daftar deadline terdekat (desain v21).
 // ============================================================

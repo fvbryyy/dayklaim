@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman E-Nota (publik, tanpa login) — Slot B
+// Halaman E-Nota (publik, tanpa login)
 // Dibuka pelanggan lewat tautan berisi dua token acak:
 //   nota.php?token=XXXX&token2=YYYY
 // Tanpa token yang valid, tampil struktur nota kosong

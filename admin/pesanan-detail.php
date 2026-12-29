@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Detail Pesanan (admin) — Slot C
+// Halaman Detail Pesanan (admin)
 // Rincian satu pesanan: data pelanggan, pembayaran, tautan
 // e-nota, dan tombol WhatsApp ke pelanggan.
 require_once __DIR__ . '/../app/config.php';

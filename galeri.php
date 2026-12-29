@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Galeri (publik) — Slot A
+// Halaman Galeri (publik)
 // Foto dari tabel galeri, bisa difilter per kategori
 // lewat chip (Semua/Kaos/Kemeja/Jaket/...).
 // Foto yang belum ada ditampilkan tile tipografi.
@@ -35,12 +35,9 @@ try {
     $daftarFoto = $stmt->fetchAll();
 } catch (PDOException $e) {
     $daftarKategori = [];
-    $daftarFoto = []; // database belum diimpor -> pakai foto bawaan
+    $daftarFoto = []; // database belum diimpor
 }
 
-// Foto bawaan bila tabel galeri masih kosong: dokumentasi produksi
-// asli (assets/img/produksi/). Begitu admin mengisi tabel galeri,
-// data database yang tampil.
 // Kategori galeri tetap, mengikuti produk Dayklaim. Kategori yang
 // belum ada fotonya ditampilkan tile placeholder "Foto menyusul".
 $daftarKategori = ['Kaos', 'Kemeja', 'Jaket', 'Polo', 'Jersey', 'Lainnya'];

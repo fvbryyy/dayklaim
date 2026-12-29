@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Form Pemesanan (publik) — Slot B
+// Halaman Form Pemesanan (publik)
 // Pelanggan mengisi form, lalu diarahkan ke WhatsApp admin
 // dan menerima tautan e-nota sebagai tanda terima.
 //

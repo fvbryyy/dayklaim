@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Kelola Produk & Galeri (admin) — Slot D
+// Halaman Kelola Produk & Galeri (admin)
 // Satu halaman sesuai desain v21: tabel produk di atas,
 // grid galeri di bawah. Menu sidebar "Galeri" membuka
 // admin/galeri.php yang menampilkan bagian galerinya saja.

@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Produk (publik) — Slot A
+// Halaman Produk (publik)
 // Katalog dari tabel produk (yang status_aktif = 1).
 // Produk tanpa foto sendiri memakai foto katalog asli bawaan
 // (assets/img/katalog/); yang belum ada fotonya (Flag/Stiker)
@@ -21,7 +21,7 @@ try {
     $stmt->execute();
     $daftarProduk = $stmt->fetchAll();
 } catch (PDOException $e) {
-    $daftarProduk = []; // database belum diimpor -> pakai katalog bawaan
+    $daftarProduk = []; // database belum diimpor
 }
 
 

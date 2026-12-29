@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Beranda (publik) — Slot A
+// Halaman Beranda (publik)
 // Tampilan mengikuti desain v21. Section produk dan galeri
 // mengambil data dari database; kalau database masih kosong,
 // ditampilkan foto bawaan desain supaya halaman tetap utuh.
@@ -59,7 +59,6 @@ try {
     $stmt->execute();
     $galeriBeranda = $stmt->fetchAll();
 } catch (PDOException $e) {
-    // Database belum diimpor: pakai tampilan bawaan desain di bawah.
     $produkBeranda = [];
     $galeriBeranda = [];
 }

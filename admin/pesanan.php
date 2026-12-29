@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Daftar Pesanan (admin) — Slot C
+// Halaman Daftar Pesanan (admin)
 // Semua pesanan urut deadline terdekat, bisa dicari dan
 // difilter per status. Di layar kecil tabel berubah jadi
 // kartu bertumpuk (desain mobile v21).

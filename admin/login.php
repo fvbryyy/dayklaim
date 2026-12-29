@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Halaman Login Admin — Slot C
+// Halaman Login Admin
 // Satu-satunya halaman admin yang boleh dibuka tanpa login.
 // Pemeriksaan kata sandi memakai password_verify (hash bcrypt
 // di tabel admin), session diganti id-nya setelah login.
