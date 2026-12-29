@@ -20,6 +20,31 @@ try {
     // Database belum diimpor: tampilkan keadaan kosong.
 }
 
+
+// --- Proses unggah/hapus foto galeri ---
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrfCek();
+    try {
+        if (($_POST['aksi'] ?? '') === 'galeri-simpan') {
+            $foto = unggahFile($_FILES['foto'] ?? [], ['jpg', 'jpeg', 'png', 'webp']);
+            if ($foto !== '') {
+                db()->prepare(
+                    'INSERT INTO galeri (judul, kategori, foto, tanggal) VALUES (:judul, :kategori, :foto, CURDATE())'
+                )->execute([
+                    'judul' => trim($_POST['judul'] ?? 'Hasil produksi'),
+                    'kategori' => trim($_POST['kategori'] ?? 'Kaos'),
+                    'foto' => $foto,
+                ]);
+            }
+        } elseif (($_POST['aksi'] ?? '') === 'galeri-hapus') {
+            db()->prepare('DELETE FROM galeri WHERE id = :id')->execute(['id' => (int) $_POST['id']]);
+        }
+    } catch (RuntimeException | PDOException $e) {
+    }
+    header('Location: ' . BASE_URL . '/admin/galeri.php');
+    exit;
+}
+
 $judulHalaman = 'Kelola Galeri';
 $menuAktif = 'galeri';
 require __DIR__ . '/../templates/admin-header.php';

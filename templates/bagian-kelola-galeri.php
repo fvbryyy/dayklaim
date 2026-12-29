@@ -5,7 +5,29 @@
 ?>
 <div class="chead" style="margin-top:36px">
   <div><div class="ctitle">KELOLA GALERI</div></div>
-  <a class="btn-red" href="#">UPLOAD</a>
+  
+</div>
+
+<div class="card">
+  <h3>UPLOAD FOTO GALERI</h3>
+  <form method="post" enctype="multipart/form-data" style="margin-top:20px">
+    <?= csrfField() ?>
+    <input type="hidden" name="aksi" value="galeri-simpan">
+    <div class="fgrid">
+      <div class="fld"><label for="g-judul">Judul</label>
+        <input type="text" id="g-judul" name="judul" placeholder="Hasil produksi"></div>
+      <div class="fld"><label for="g-kategori">Kategori</label>
+        <select id="g-kategori" name="kategori">
+          <?php foreach (['Kaos', 'Kemeja', 'Jaket', 'Polo', 'Jersey', 'Lainnya'] as $kat): ?>
+          <option value="<?= $kat ?>"><?= $kat ?></option>
+          <?php endforeach; ?>
+        </select></div>
+      <div class="fld full"><label>Foto</label>
+        <label class="drop"><input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" required>
+        <b>Klik untuk upload foto</b><div class="fmt">JPG, PNG, atau WebP</div></label></div>
+    </div>
+    <button type="submit" class="btn-big">UPLOAD</button>
+  </form>
 </div>
 <div class="card">
   <?php if (!$daftarGaleri): ?>

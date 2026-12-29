@@ -5,7 +5,32 @@
 ?>
 <div class="chead">
   <div><div class="ctitle">KELOLA PRODUK</div></div>
-  <a class="btn-red" href="#">TAMBAH PRODUK</a>
+  
+</div>
+
+<div class="card">
+  <h3><?= !empty($produkEdit) ? 'EDIT PRODUK' : 'TAMBAH PRODUK' ?></h3>
+  <form method="post" action="<?= BASE_URL ?>/admin/produk.php" enctype="multipart/form-data" style="margin-top:20px">
+    <?= csrfField() ?>
+    <input type="hidden" name="aksi" value="produk-simpan">
+    <input type="hidden" name="id" value="<?= (int) ($produkEdit['id'] ?? 0) ?>">
+    <div class="fgrid">
+      <div class="fld"><label for="p-nama">Nama Produk</label>
+        <input type="text" id="p-nama" name="nama" required value="<?= e($produkEdit['nama'] ?? '') ?>"></div>
+      <div class="fld"><label for="p-kategori">Kategori</label>
+        <input type="text" id="p-kategori" name="kategori" value="<?= e($produkEdit['kategori'] ?? '') ?>"></div>
+      <div class="fld"><label for="p-bahan">Bahan</label>
+        <input type="text" id="p-bahan" name="bahan" value="<?= e($produkEdit['bahan'] ?? '') ?>"></div>
+      <div class="fld"><label for="p-harga">Harga Mulai (Rp, 0 = tidak ditampilkan)</label>
+        <input type="number" id="p-harga" name="harga_mulai" min="0" value="<?= (int) ($produkEdit['harga_mulai'] ?? 0) ?>"></div>
+      <div class="fld full"><label for="p-deskripsi">Deskripsi</label>
+        <textarea id="p-deskripsi" name="deskripsi"><?= e($produkEdit['deskripsi'] ?? '') ?></textarea></div>
+      <div class="fld full"><label>Foto Produk</label>
+        <label class="drop"><input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp">
+        <b>Klik untuk upload foto</b><div class="fmt">JPG, PNG, atau WebP</div></label></div>
+    </div>
+    <button type="submit" class="btn-big"><?= !empty($produkEdit) ? 'SIMPAN EDIT' : 'TAMBAH PRODUK' ?></button>
+  </form>
 </div>
 <div class="card">
   <?php if (!$daftarProduk): ?>
@@ -29,8 +54,11 @@
         <td><b><?= e($produk['nama']) ?></b></td>
         <td><b><?= (int) $produk['harga_mulai'] > 0 ? rupiah((int) $produk['harga_mulai']) : '-' ?></b></td>
         <td>
-          <a class="btn-mini dark" href="#">Edit</a>
-          <a class="btn-mini red" href="#">Hapus</a>
+          <a class="btn-mini dark" href="<?= BASE_URL ?>/admin/produk.php?edit=<?= (int) $produk['id'] ?>">Edit</a>
+          <form method="post" action="<?= BASE_URL ?>/admin/produk.php" style="display:inline" onsubmit="return confirm('Hapus produk ini?')">
+            <?= csrfField() ?><input type="hidden" name="aksi" value="produk-hapus">
+            <input type="hidden" name="id" value="<?= (int) $produk['id'] ?>">
+            <button type="submit" class="btn-mini red">Hapus</button></form>
         </td>
       </tr>
       <?php endforeach; ?>
@@ -53,8 +81,11 @@
         </div>
       </div>
       <div class="pacts">
-        <a class="btn-mini dark" href="#">Edit</a>
-        <a class="btn-mini red" href="#">Hapus</a>
+        <a class="btn-mini dark" href="<?= BASE_URL ?>/admin/produk.php?edit=<?= (int) $produk['id'] ?>">Edit</a>
+        <form method="post" action="<?= BASE_URL ?>/admin/produk.php" style="display:inline" onsubmit="return confirm('Hapus produk ini?')">
+            <?= csrfField() ?><input type="hidden" name="aksi" value="produk-hapus">
+            <input type="hidden" name="id" value="<?= (int) $produk['id'] ?>">
+            <button type="submit" class="btn-mini red">Hapus</button></form>
       </div>
     </div>
     <?php endforeach; ?>
