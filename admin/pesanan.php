@@ -108,7 +108,7 @@ require __DIR__ . '/../templates/admin-header.php';
             <button type="submit" style="padding:8px 16px;border:0;border-radius:8px;background:#E30016;color:#fff;font-weight:700;cursor:pointer">ACC</button>
           </form>
           <form method="post" action="<?= BASE_URL ?>/admin/pesanan-detail.php?id=<?= (int) $pesanan['id'] ?>" style="display:inline"
-                onsubmit="var a=prompt('Alasan ditolak:'); if(a===null) return false; this.alasan.value=a;">
+                onsubmit="return bukaModalTolak(this);">
             <?= csrfField() ?>
             <input type="hidden" name="status" value="ditolak">
             <input type="hidden" name="alasan" value="">
@@ -165,5 +165,42 @@ require __DIR__ . '/../templates/admin-header.php';
   <p class="csub" style="margin-top:20px">Menampilkan <?= count($daftarPesanan) ?> pesanan</p>
   <?php endif; ?>
 </div>
+
+
+<!-- Modal alasan penolakan -->
+<div id="modalTolak" style="display:none;position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:99;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;padding:28px;max-width:440px;width:100%">
+    <h3 style="margin:0 0 8px">Tolak pesanan ini?</h3>
+    <p style="margin:0 0 16px;color:#666">Alasan ini tampil di e-nota customer.</p>
+    <input type="text" id="alasanTolak" placeholder="Contoh: jadwal produksi penuh"
+           style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #e4e4e4;border-radius:8px;margin-bottom:20px">
+    <div style="display:flex;gap:12px;justify-content:flex-end">
+      <button type="button" onclick="tutupModalTolak()"
+              style="padding:12px 20px;border:1px solid #e4e4e4;border-radius:8px;background:#fff;font-weight:700;cursor:pointer">Batal</button>
+      <button type="button" onclick="kirimTolak()"
+              style="padding:12px 20px;border:0;border-radius:8px;background:#E30016;color:#fff;font-weight:700;cursor:pointer">Tolak Pesanan</button>
+    </div>
+  </div>
+</div>
+<script>
+var formTolak = null;
+function bukaModalTolak(form) {
+  formTolak = form;
+  var modal = document.getElementById('modalTolak');
+  modal.style.display = 'flex';
+  document.getElementById('alasanTolak').focus();
+  return false;
+}
+function tutupModalTolak() {
+  document.getElementById('modalTolak').style.display = 'none';
+  formTolak = null;
+}
+function kirimTolak() {
+  if (!formTolak) return;
+  formTolak.alasan.value = document.getElementById('alasanTolak').value;
+  formTolak.onsubmit = null;
+  formTolak.submit();
+}
+</script>
 
 <?php require __DIR__ . '/../templates/admin-footer.php'; ?>
