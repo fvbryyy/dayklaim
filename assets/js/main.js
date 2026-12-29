@@ -189,3 +189,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!tombol || !menu) return;
   tombol.addEventListener('click', () => menu.classList.toggle('buka'));
 });
+
+// Menu mobile panel admin: hamburger membuka/menutup sidebar.
+document.addEventListener('DOMContentLoaded', () => {
+  const tombol = document.querySelector('.btn-menu-admin');
+  const menu = document.querySelector('.smenu');
+  if (!tombol || !menu) return;
+  tombol.addEventListener('click', () => {
+    const buka = menu.classList.toggle('buka');
+    tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+    tombol.innerHTML = buka ? '&times;' : '&#9776;';
+  });
+});

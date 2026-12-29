@@ -33,7 +33,8 @@ $menuAdmin = [
       <img src="<?= BASE_URL ?>/assets/img/logo.png" alt="Dayklaim">
       <div class="stag">PANEL ADMIN</div>
     </div>
-    <nav class="smenu">
+    <button class="btn-menu-admin" type="button" aria-label="Buka menu" aria-controls="smenuAdmin" aria-expanded="false">&#9776;</button>
+    <nav class="smenu" id="smenuAdmin">
       <?php foreach ($menuAdmin as $kunci => [$label, $url]): ?>
       <a href="<?= BASE_URL . $url ?>"<?= $menuAktif === $kunci ? ' class="on"' : '' ?>><?= e($label) ?></a>
       <?php endforeach; ?>
