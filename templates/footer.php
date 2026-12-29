@@ -17,6 +17,7 @@
     <div class="fcol">
       <h4>KONTAK</h4>
       <span>Pringgading, Guwosari, Pajangan, Bantul</span>
+      <span>Senin–Sabtu 08.00–16.00, Minggu tutup</span>
       <span><a href="https://www.instagram.com/tempat_bikinkaos" target="_blank" rel="noopener">Instagram @tempat_bikinkaos</a></span>
     </div>
   </div>
