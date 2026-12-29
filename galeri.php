@@ -86,7 +86,7 @@ require __DIR__ . '/templates/header.php';
   <div class="g9">
     <?php for ($i = 0; $i < 6; $i++): ?>
     <div class="gph">
-      <div class="ty <?= kelasTile($i) ?>"><span><?= e(strtoupper($kategoriTerpilih)) ?><br><small>Foto menyusul</small></span></div>
+      <div class="gph-placeholder"><span>Foto menyusul</span></div>
     </div>
     <?php endfor; ?>
   </div>

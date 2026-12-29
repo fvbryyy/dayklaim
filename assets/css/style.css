@@ -4582,3 +4582,16 @@ body {
     border: 0 !important;
   }
 }
+
+/* Placeholder galeri simple */
+.gph-placeholder {
+  height: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f2;
+  color: #999;
+  font-size: 14px;
+  border-radius: inherit;
+}
