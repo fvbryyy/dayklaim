@@ -68,15 +68,15 @@ require __DIR__ . '/templates/header.php';
       </div>
       <?php endif; ?>
       <div class="bd">
-        <h3><?= e($produk['nama']) ?></h3>
-        <p class="desc">
-          <?= e($produk['deskripsi'] ?: 'Harga menyesuaikan bahan & jumlah.') ?>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <h3><?= e($produk['nama']) ?></h3>
           <?php if ((int) $produk['harga_mulai'] > 0): ?>
-          <br>Mulai dari <strong><?= rupiah((int) $produk['harga_mulai']) ?></strong>
+          <strong style="white-space:nowrap"><?= rupiah((int) $produk['harga_mulai']) ?></strong>
           <?php elseif (isset(HARGA_PRODUK[$produk['nama']])): ?>
-          <br><strong><?= e(HARGA_PRODUK[$produk['nama']]) ?></strong> / pcs
+          <strong style="white-space:nowrap"><?= e(HARGA_PRODUK[$produk['nama']]) ?></strong>
           <?php endif; ?>
-        </p>
+        </div>
+        <p class="desc"><?= e($produk['deskripsi'] ?: 'Harga menyesuaikan bahan & jumlah.') ?></p>
         <a class="pesan" href="<?= BASE_URL ?>/pesan.php?produk=<?= urlencode($produk['nama']) ?>">PESAN</a>
       </div>
     </div>
