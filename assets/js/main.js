@@ -210,6 +210,8 @@ document.querySelectorAll('form').forEach(function (form) {
       tombol.disabled = true;
       tombol.textContent = 'Memproses...';
     }
+  });
+});
 
 // Menu mobile panel admin: hamburger membuka/menutup sidebar.
 document.addEventListener('DOMContentLoaded', () => {
