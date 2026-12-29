@@ -2022,12 +2022,12 @@ nav a.active:hover {
 }
 
 .pcard .pesan {
-  transition: transform .3s var(--ease-mundur), box-shadow .3s var(--ease-mundur), opacity .3s;
+  transition: transform .35s var(--ease-mundur), box-shadow .35s var(--ease-mundur);
 }
 
 .pcard .pesan:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(227,0,22,.35);
+  transform: translate(-2px,-2px);
+  box-shadow: 5px 5px 0 rgba(20,20,20,.9);
 }
 
 .btn-big {
@@ -4636,6 +4636,12 @@ body {
   font-weight: 800;
   font-size: 16px;
 }
+
+/* Harga dan tombol Pesan sejajar, jarak huruf seperti teks chat */
+.pcard .pesan { margin-top: 0; letter-spacing: .2px; }
+
+/* Lengkung kartu produk mengikuti tombol Pesan (tinggi 44px -> radius 22px) */
+.pcard { border-radius: 22px; }
 
 /* Mobile: chat navbar hilang, ganti tombol WA melayang */
 .wa-melayang { display: none; }
