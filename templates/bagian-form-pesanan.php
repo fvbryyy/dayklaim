@@ -39,7 +39,7 @@ $produkTerpilih = $produkTerpilih ?? '';
         <option value="<?= e($bahan) ?>"><?= e($bahan) ?></option>
         <?php endforeach; ?>
       </select>
-      <div class="hint">Bahan boleh dikosongkan &mdash; nanti dibahas di WhatsApp.</div>
+      <div class="hint">Boleh dikosongkan</div>
     </div>
     <div class="fld">
       <label for="jumlah">Jumlah</label>
