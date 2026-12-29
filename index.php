@@ -188,10 +188,6 @@ require __DIR__ . '/templates/header.php';
 <!-- ===== Foto produksi besar ===== -->
 <section class="foto-besar">
   <img src="<?= BASE_URL ?>/assets/img/produksi/produksi-3.webp" alt="Produksi Dayklaim">
-  <div class="foto-besar-teks">
-    <strong>Diproduksi sendiri di Bantul</strong>
-    <span>Dari potong, sablon, sampai packing dikerjakan di tempat yang sama.</span>
-  </div>
 </section>
 
 <!-- ===== FAQ ===== -->
