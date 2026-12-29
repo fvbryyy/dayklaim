@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pesanan) {
     if ($statusBaru !== $pesanan['status']) {
         db()->prepare(
             'INSERT INTO riwayat_status (pesanan_id, status, keterangan) VALUES (:id, :status, :ket)'
-        )->execute(['id' => $id, 'status' => $statusBaru, 'ket' => 'Diubah admin']);
+        )->execute(['id' => $id, 'status' => $statusBaru, 'ket' => trim($_POST['alasan'] ?? '') !== '' ? trim($_POST['alasan']) : 'Diubah admin']);
     }
     header('Location: ' . BASE_URL . '/admin/pesanan-detail.php?id=' . $id);
     exit;
@@ -182,7 +182,10 @@ require __DIR__ . '/../templates/admin-header.php';
         <input type="number" id="uang_muka" name="uang_muka" min="0" value="<?= (int) $pesanan['uang_muka'] ?>">
       </div>
     </div>
-    <button type="submit" class="btn-big">SIMPAN PERUBAHAN</button>
+    <label>Alasan (diisi kalau pesanan ditolak)
+        <input type="text" name="alasan" placeholder="Contoh: jadwal produksi penuh">
+      </label>
+      <button type="submit" class="btn-big">SIMPAN PERUBAHAN</button>
   </form>
 
 </div>

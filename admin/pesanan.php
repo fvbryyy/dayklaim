@@ -108,9 +108,10 @@ require __DIR__ . '/../templates/admin-header.php';
             <button type="submit" style="padding:8px 16px;border:0;border-radius:8px;background:#E30016;color:#fff;font-weight:700;cursor:pointer">ACC</button>
           </form>
           <form method="post" action="<?= BASE_URL ?>/admin/pesanan-detail.php?id=<?= (int) $pesanan['id'] ?>" style="display:inline"
-                onsubmit="return confirm('Tolak pesanan ini?')">
+                onsubmit="var a=prompt('Alasan ditolak:'); if(a===null) return false; this.alasan.value=a;">
             <?= csrfField() ?>
             <input type="hidden" name="status" value="ditolak">
+            <input type="hidden" name="alasan" value="">
             <input type="hidden" name="total_harga" value="<?= (int) $pesanan['total_harga'] ?>">
             <input type="hidden" name="uang_muka" value="<?= (int) $pesanan['uang_muka'] ?>">
             <input type="hidden" name="alamat" value="<?= e($pesanan['alamat'] ?? '') ?>">

@@ -25,7 +25,7 @@ if ($token !== '' && $token2 !== '') {
 
         if ($pesanan) {
             $stmt = db()->prepare(
-                'SELECT status, waktu FROM riwayat_status
+                'SELECT status, waktu, keterangan FROM riwayat_status
                  WHERE pesanan_id = :id ORDER BY waktu, id'
             );
             $stmt->execute(['id' => $pesanan['id']]);
@@ -126,7 +126,7 @@ function nilaiNota(?array $pesanan, string $kunci, string $cadangan = '[...]'): 
         <div style="margin-top:16px">
           <?php foreach ($riwayat as $r): ?>
           <div class="payrow">
-            <span><?= e(labelStatus($r['status'])) ?></span>
+            <span><?= e(labelStatus($r['status'])) ?><?= !empty($r['keterangan']) && $r['keterangan'] !== 'Diubah admin' ? ' — ' . e($r['keterangan']) : '' ?></span>
             <span class="amt"><?= e(tanggalIndo($r['waktu'])) ?></span>
           </div>
           <?php endforeach; ?>
