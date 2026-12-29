@@ -4616,3 +4616,12 @@ body {
   white-space: nowrap;
 }
 .pcard .bd .desc { margin-top: 4px; }
+
+/* Proporsi harga dan tombol PESAN kartu produk */
+.pcard .pesan {
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  box-sizing: border-box;
+}
