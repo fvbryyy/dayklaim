@@ -146,6 +146,17 @@ require __DIR__ . '/../templates/admin-header.php';
     <span class="pill <?= $kelasBayar ?>"><?= e($labelBayar) ?></span>
   </div>
 
+
+  <?php if ($pesanan['status'] === 'baru'): ?>
+  <form method="post" action="<?= BASE_URL ?>/admin/pesanan-detail.php?id=<?= (int) $pesanan['id'] ?>" style="margin-top:24px">
+    <?= csrfField() ?>
+    <input type="hidden" name="status" value="dikonfirmasi">
+    <input type="hidden" name="total_harga" value="<?= (int) $pesanan['total_harga'] ?>">
+    <input type="hidden" name="uang_muka" value="<?= (int) $pesanan['uang_muka'] ?>">
+    <input type="hidden" name="alamat" value="<?= e($pesanan['alamat'] ?? '') ?>">
+    <button type="submit" class="btn-big">ACC PESANAN</button>
+  </form>
+  <?php endif; ?>
   <form method="post" action="<?= BASE_URL ?>/admin/pesanan-detail.php?id=<?= (int) $pesanan['id'] ?>" style="margin-top:24px">
     <?= csrfField() ?>
     <div class="fgrid">
