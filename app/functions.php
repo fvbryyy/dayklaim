@@ -166,3 +166,92 @@ function fotoKatalogBawaan(?string $nama): ?string
     }
     return null;
 }
+
+// ============================================================
+// Proses pesanan bersama — dipakai form customer (pesan.php)
+// dan input manual admin (admin/pesanan-tambah.php).
+// ============================================================
+
+// Unggah file desain/foto dengan aman: cek ekstensi, nama acak.
+// Kembalikan nama file tersimpan, atau '' bila tidak ada file.
+// Lempar RuntimeException bila file tidak valid.
+function unggahFile(array $file, array $ekstensiBoleh): string
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return '';
+    if ($file['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Unggahan gagal, coba lagi.');
+    if ($file['size'] > 5 * 1024 * 1024) throw new RuntimeException('File maksimal 5 MB.');
+    $ekstensi = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ekstensi, $ekstensiBoleh, true)) {
+        throw new RuntimeException('Format file tidak didukung: ' . implode(', ', $ekstensiBoleh) . '.');
+    }
+    $namaBaru = bin2hex(random_bytes(12)) . '.' . $ekstensi;
+    $tujuan = __DIR__ . '/../assets/uploads/' . $namaBaru;
+    if (!move_uploaded_file($file['tmp_name'], $tujuan)) {
+        throw new RuntimeException('File gagal disimpan.');
+    }
+    return $namaBaru;
+}
+
+// Validasi isian form pesanan. Kembalikan [dataBersih, daftarError].
+function validasiPesanan(array $post): array
+{
+    $data = [
+        'nama'         => trim($post['nama'] ?? ''),
+        'no_whatsapp'  => trim($post['no_whatsapp'] ?? ''),
+        'jenis_produk' => trim($post['jenis_produk'] ?? ''),
+        'bahan'        => trim($post['bahan'] ?? ''),
+        'jumlah'       => (int) ($post['jumlah'] ?? 0),
+        'deadline'     => trim($post['deadline'] ?? ''),
+        'catatan'      => trim($post['catatan'] ?? ''),
+    ];
+    $error = [];
+    if ($data['nama'] === '') $error[] = 'Nama wajib diisi.';
+    if (strlen(preg_replace('/[^0-9]/', '', $data['no_whatsapp'])) < 9) $error[] = 'No WhatsApp tidak valid.';
+    if (!in_array($data['jenis_produk'], PILIHAN_PRODUK, true)) $error[] = 'Jenis produk tidak valid.';
+    if ($data['bahan'] !== '' && !in_array($data['bahan'], PILIHAN_BAHAN, true)) $error[] = 'Bahan tidak valid.';
+    if ($data['jumlah'] < 12) $error[] = 'Jumlah minimal 12 pcs.';
+    if ($data['deadline'] !== '') {
+        $t = strtotime($data['deadline']);
+        if ($t === false) $error[] = 'Deadline tidak valid.';
+        else $data['deadline'] = date('Y-m-d', $t);
+    }
+    return [$data, $error];
+}
+
+// Simpan pesanan baru + riwayat status 'baru'.
+// Kembalikan baris pesanan tersimpan (termasuk token e-nota).
+function simpanPesanan(array $data, string $sumber, string $fileDesain = '', int $uangMuka = 0): array
+{
+    $pdo = db();
+    $token = buatToken();
+    $token2 = buatToken();
+    $stmt = $pdo->prepare(
+        'INSERT INTO pesanan
+           (token, token2, nama_pelanggan, no_whatsapp, jenis_produk, bahan,
+            jumlah, catatan, deadline, sumber, status, uang_muka, file_desain)
+         VALUES
+           (:token, :token2, :nama, :wa, :produk, :bahan,
+            :jumlah, :catatan, :deadline, :sumber, \'baru\', :uang_muka, :desain)'
+    );
+    $stmt->execute([
+        'token' => $token, 'token2' => $token2,
+        'nama' => $data['nama'], 'wa' => $data['no_whatsapp'],
+        'produk' => $data['jenis_produk'], 'bahan' => $data['bahan'],
+        'jumlah' => $data['jumlah'], 'catatan' => $data['catatan'],
+        'deadline' => $data['deadline'] !== '' ? $data['deadline'] : null,
+        'sumber' => $sumber, 'uang_muka' => $uangMuka, 'desain' => $fileDesain,
+    ]);
+    $id = (int) $pdo->lastInsertId();
+    $pdo->prepare(
+        'INSERT INTO riwayat_status (pesanan_id, status, keterangan) VALUES (:id, \'baru\', :ket)'
+    )->execute(['id' => $id, 'ket' => $sumber === 'web' ? 'Pesanan masuk dari website' : 'Dicatat manual oleh admin']);
+    $stmt = $pdo->prepare('SELECT * FROM pesanan WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    return $stmt->fetch();
+}
+
+// Tautan e-nota satu pesanan.
+function tautanNota(array $pesanan): string
+{
+    return BASE_URL . '/nota.php?token=' . $pesanan['token'] . '&token2=' . $pesanan['token2'];
+}
