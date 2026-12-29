@@ -9,14 +9,14 @@ const PILIHAN_BAHAN  = ['Katun', 'Dryfit', 'CVC', 'Drill'];
 // Kisaran harga per pcs (ribu rupiah) dari owner, ditampilkan di katalog.
 // Harga final menyesuaikan bahan, jumlah, dan desain.
 const HARGA_PRODUK = [
-    'Kaos'   => 'Rp55–65 ribu',
-    'Kemeja' => 'Rp100–140 ribu',
-    'Jaket'  => 'Rp150–180 ribu',
-    'Polo'   => 'Rp85–100 ribu',
-    'Jersey' => 'Rp85–110 ribu',
-    'Corsa'  => 'Rp100–140 ribu',
-    'Flag'   => 'Mulai Rp50 ribu',
-    'Stiker' => 'Mulai Rp15 ribu',
+    'Kaos'   => 'Rp55–65rb',
+    'Kemeja' => 'Rp100–140rb',
+    'Jaket'  => 'Rp150–180rb',
+    'Polo'   => 'Rp85–100rb',
+    'Jersey' => 'Rp85–110rb',
+    'Corsa'  => 'Rp100–140rb',
+    'Flag'   => 'Mulai Rp50rb',
+    'Stiker' => 'Mulai Rp15rb',
 ];
 
 // Escape output (anti XSS) - SELALU pakai saat mencetak data ke HTML.

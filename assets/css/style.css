@@ -4604,3 +4604,15 @@ body {
     font-size: 13px;
   }
 }
+
+/* Kartu produk: tombol PESAN pil rapi, harga rb */
+.pcard .pesan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pcard .bd .desc { margin-top: 4px; }
