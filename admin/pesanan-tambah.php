@@ -15,6 +15,7 @@
 require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/functions.php';
 require_once __DIR__ . '/../app/auth.php';
+wajibLogin(); // sebelum proses POST apa pun
 
 // Pilihan produk/bahan sama seperti form publik: PILIHAN_PRODUK &
 // PILIHAN_BAHAN di app/functions.php. Khusus halaman ini: sumber pesanan.

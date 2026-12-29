@@ -12,6 +12,7 @@
 require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/functions.php';
 require_once __DIR__ . '/../app/auth.php';
+wajibLogin(); // sebelum proses POST apa pun
 
 // --- Ambil pesanan berdasarkan ?id= ---
 $id = (int) ($_GET['id'] ?? 0);
