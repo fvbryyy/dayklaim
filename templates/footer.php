@@ -17,7 +17,7 @@
     <div class="fcol">
       <h4>KONTAK</h4>
       <span>Pringgading, Guwosari, Pajangan, Bantul</span>
-      <span>Instagram @dayklaim.indonesia</span>
+      <span><a href="https://www.instagram.com/tempat_bikinkaos" target="_blank" rel="noopener">Instagram @tempat_bikinkaos</a></span>
     </div>
   </div>
   <div class="foot-bot">
