@@ -1230,3 +1230,5 @@ body {
 }
 .prod2, .why2, .gal2, .prodsec, .faq2, .cara2 {
   padding-top: 72px;
+
+.fld-label { display: block; font-weight: 700; margin-bottom: 8px; }

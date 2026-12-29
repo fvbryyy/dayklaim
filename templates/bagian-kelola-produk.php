@@ -24,7 +24,7 @@
         <input type="number" id="p-harga" name="harga_mulai" min="0" value="<?= (int) ($produkEdit['harga_mulai'] ?? 0) ?>"></div>
       <div class="fld full"><label for="p-deskripsi">Deskripsi</label>
         <textarea id="p-deskripsi" name="deskripsi"><?= e($produkEdit['deskripsi'] ?? '') ?></textarea></div>
-      <div class="fld full"><label>Foto Produk</label>
+      <div class="fld full"><span class="fld-label">Foto Produk</span>
         <label class="drop"><input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp">
         <b>Klik untuk upload foto</b><div class="fmt">JPG, PNG, atau WebP</div></label></div>
     </div>

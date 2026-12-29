@@ -21,7 +21,7 @@
           <option value="<?= $kat ?>"><?= $kat ?></option>
           <?php endforeach; ?>
         </select></div>
-      <div class="fld full"><label>Foto</label>
+      <div class="fld full"><span class="fld-label">Foto</span>
         <label class="drop"><input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" required>
         <b>Klik untuk upload foto</b><div class="fmt">JPG, PNG, atau WebP</div></label></div>
     </div>

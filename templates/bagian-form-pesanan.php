@@ -55,7 +55,7 @@ $produkTerpilih = $produkTerpilih ?? '';
       <textarea id="catatan" name="catatan" placeholder="Tulis ukuran, jumlah per ukuran, dan catatan desain..."></textarea>
     </div>
     <div class="fld full">
-      <label>Upload Desain</label>
+      <span class="fld-label">Upload Desain</span>
       <label class="drop">
         <input type="file" name="desain" accept=".jpg,.jpeg,.png,.pdf">
         <b>Klik untuk upload atau tarik file desain ke sini</b>

@@ -4682,3 +4682,5 @@ body {
 
 /* Ikon WA melayang pas tengah */
 .wa-melayang svg { display: block; margin: 0; flex-shrink: 0; }
+
+.fld-label { display: block; font-weight: 700; margin-bottom: 8px; }
