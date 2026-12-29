@@ -4710,3 +4710,9 @@ body {
   .pcard .bd > div { width: 100%; box-sizing: border-box; }
   .pcard .pesan { margin-top: 0; }
 }
+
+/* Mobile sempit: harga di atas, tombol Pesan penuh di bawahnya */
+@media (max-width: 480px) {
+  .pcard .bd > div { flex-direction: column; align-items: stretch !important; gap: 10px !important; }
+  .pcard .pesan { width: 100%; box-sizing: border-box; }
+}
