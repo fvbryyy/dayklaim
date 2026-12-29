@@ -41,8 +41,10 @@ try {
 // Foto bawaan bila tabel galeri masih kosong: dokumentasi produksi
 // asli (assets/img/produksi/). Begitu admin mengisi tabel galeri,
 // data database yang tampil.
-if (!$daftarFoto && !$daftarKategori) {
-    $daftarKategori = ['Kaos'];
+// Kategori galeri tetap, mengikuti produk Dayklaim. Kategori yang
+// belum ada fotonya ditampilkan tile placeholder "Foto menyusul".
+$daftarKategori = ['Kaos', 'Kemeja', 'Jaket', 'Polo', 'Jersey', 'Lainnya'];
+if (!$daftarFoto) {
     for ($i = 1; $i <= 9; $i++) {
         $daftarFoto[] = [
             'judul' => 'Dokumentasi produksi',
@@ -80,10 +82,13 @@ require __DIR__ . '/templates/header.php';
   </div>
 
   <?php if (!$daftarFoto): ?>
-  <!-- Keadaan kosong: belum ada foto galeri -->
-  <div class="empty">
-    <h3>Galeri belum tersedia</h3>
-    <p>Foto hasil produksi akan tampil di sini setelah diunggah admin.</p>
+  <!-- Placeholder: kategori ini belum ada fotonya -->
+  <div class="g9">
+    <?php for ($i = 0; $i < 6; $i++): ?>
+    <div class="gph">
+      <div class="ty <?= kelasTile($i) ?>"><span><?= e(strtoupper($kategoriTerpilih)) ?><br><small>Foto menyusul</small></span></div>
+    </div>
+    <?php endfor; ?>
   </div>
   <?php else: ?>
   <div class="g9">
