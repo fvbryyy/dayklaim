@@ -4629,3 +4629,10 @@ body {
 /* Tombol PESAN tidak keluar kartu */
 .pcard .pesan { padding: 11px 20px; font-size: 14px; }
 .pcard .bd { overflow: hidden; }
+
+/* Font tombol Pesan sama dengan nama produk */
+.pcard .pesan {
+  font-family: var(--font-subjudul);
+  font-weight: 800;
+  font-size: 16px;
+}
