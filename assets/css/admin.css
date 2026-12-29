@@ -1311,3 +1311,8 @@ body {
   border-color: var(--merah, #C62828);
   padding: 20px;
 }
+
+/* Mobile: cukup satu tulisan Panel Admin */
+@media (max-width: 768px) {
+  .topbar .t1 { display: none; }
+}
