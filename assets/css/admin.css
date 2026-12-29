@@ -1233,7 +1233,6 @@ body {
 }
 
 .fld-label { display: block; font-weight: 700; margin-bottom: 8px; }
-}
 
 /* ===== Mobile: sidebar seperti navbar beranda (hamburger + menu turun) ===== */
 .btn-menu-admin { display: none; }
