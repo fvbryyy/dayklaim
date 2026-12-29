@@ -4655,3 +4655,6 @@ body {
     z-index: 999;
   }
 }
+
+/* Ikon WA melayang pas tengah */
+.wa-melayang svg { display: block; margin: 2px 0 0 2px; }
