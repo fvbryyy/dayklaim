@@ -13,6 +13,7 @@
       <span><a href="<?= BASE_URL ?>/galeri.php">Galeri</a></span>
       <span><a href="<?= BASE_URL ?>/index.php#cara-pesan">Cara Pesan</a></span>
       <span><a href="<?= BASE_URL ?>/index.php#faq">FAQ</a></span>
+      <span><a href="<?= BASE_URL ?>/admin/login.php">Admin</a></span>
     </div>
     <div class="fcol">
       <h4>KONTAK</h4>

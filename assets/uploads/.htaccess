@@ -1,4 +1,6 @@
 # Folder upload TIDAK boleh menjalankan skrip apa pun.
+# (php_admin_flag tidak dipakai: di Laragon/FastCGI baris itu membuat
+#  semua file di folder ini error 500, termasuk foto hasil unggahan.)
 <FilesMatch "\.(php|phtml|php3|php4|php5|phar|cgi|pl|asp|aspx|shtml|shtm|htaccess)$">
     Require all denied
 </FilesMatch>

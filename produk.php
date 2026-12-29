@@ -13,7 +13,7 @@ require_once __DIR__ . '/app/functions.php';
 $daftarProduk = [];
 try {
     $stmt = db()->prepare(
-        'SELECT nama, deskripsi, harga_mulai, foto
+        'SELECT nama, deskripsi, harga_mulai, harga_label, foto
          FROM produk
          WHERE status_aktif = 1
          ORDER BY id'
@@ -63,7 +63,9 @@ require __DIR__ . '/templates/header.php';
         <h3><?= e($produk['nama']) ?></h3>
         <p class="desc"><?= e($produk['deskripsi'] ?: 'Harga menyesuaikan bahan & jumlah.') ?></p>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px">
-          <?php if ((int) $produk['harga_mulai'] > 0): ?>
+          <?php if (!empty($produk['harga_label'])): ?>
+          <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= e($produk['harga_label']) ?></strong>
+          <?php elseif ((int) $produk['harga_mulai'] > 0): ?>
           <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= rupiah((int) $produk['harga_mulai']) ?></strong>
           <?php elseif (isset(HARGA_PRODUK[$produk['nama']])): ?>
           <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= e(HARGA_PRODUK[$produk['nama']]) ?></strong>

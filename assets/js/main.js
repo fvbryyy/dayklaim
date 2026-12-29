@@ -210,5 +210,40 @@ document.querySelectorAll('form').forEach(function (form) {
       tombol.disabled = true;
       tombol.textContent = 'Memproses...';
     }
+
+// Menu mobile panel admin: hamburger membuka/menutup sidebar.
+document.addEventListener('DOMContentLoaded', () => {
+  const tombol = document.querySelector('.btn-menu-admin');
+  const menu = document.querySelector('.smenu');
+  if (!tombol || !menu) return;
+  tombol.addEventListener('click', () => {
+    const buka = menu.classList.toggle('buka');
+    tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+    tombol.innerHTML = buka ? '&times;' : '&#9776;';
+  });
+});
+
+// Area upload foto (.drop): tampilkan pratinjau + nama file setelah dipilih,
+// supaya admin tahu foto sudah terpilih sebelum form dikirim.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.drop input[type="file"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      const kotak = input.closest('.drop');
+      const berkas = input.files && input.files[0];
+      if (!kotak || !berkas) return;
+      let img = kotak.querySelector('.pratinjau-foto');
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'pratinjau-foto';
+        img.alt = 'Pratinjau foto terpilih';
+        kotak.insertBefore(img, kotak.querySelector('b'));
+      }
+      img.src = URL.createObjectURL(berkas);
+      const judul = kotak.querySelector('b');
+      if (judul) judul.textContent = berkas.name;
+      const fmt = kotak.querySelector('.fmt');
+      if (fmt) fmt.textContent = 'Klik untuk mengganti foto';
+      kotak.classList.add('ada-foto');
+    });
   });
 });

@@ -20,8 +20,8 @@
         <input type="text" id="p-kategori" name="kategori" value="<?= e($produkEdit['kategori'] ?? '') ?>"></div>
       <div class="fld"><label for="p-bahan">Bahan</label>
         <input type="text" id="p-bahan" name="bahan" value="<?= e($produkEdit['bahan'] ?? '') ?>"></div>
-      <div class="fld"><label for="p-harga">Harga Mulai (Rp, 0 = tidak ditampilkan)</label>
-        <input type="number" id="p-harga" name="harga_mulai" min="0" value="<?= (int) ($produkEdit['harga_mulai'] ?? 0) ?>"></div>
+      <div class="fld"><label for="p-harga">Harga (teks, kosongkan bila tidak ditampilkan)</label>
+        <input type="text" id="p-harga" name="harga_label" maxlength="50" placeholder="Rp150–180rb" value="<?= e($produkEdit['harga_label'] ?? ((int) ($produkEdit['harga_mulai'] ?? 0) > 0 ? rupiah((int) $produkEdit['harga_mulai']) : (HARGA_PRODUK[$produkEdit['nama'] ?? ''] ?? ''))) ?>"></div>
       <div class="fld full"><label for="p-deskripsi">Deskripsi</label>
         <textarea id="p-deskripsi" name="deskripsi"><?= e($produkEdit['deskripsi'] ?? '') ?></textarea></div>
       <div class="fld full"><span class="fld-label">Foto Produk</span>
@@ -51,7 +51,7 @@
           <?php endif; ?>
         </td>
         <td><b><?= e($produk['nama']) ?></b></td>
-        <td><b><?= (int) $produk['harga_mulai'] > 0 ? rupiah((int) $produk['harga_mulai']) : '-' ?></b></td>
+        <td><b><?= e($produk['harga_label'] ?: ((int) $produk['harga_mulai'] > 0 ? rupiah((int) $produk['harga_mulai']) : '-')) ?></b></td>
         <td>
           <a class="btn-mini dark" href="<?= BASE_URL ?>/admin/produk.php?edit=<?= (int) $produk['id'] ?>">Edit</a>
           <form method="post" action="<?= BASE_URL ?>/admin/produk.php" style="display:inline" onsubmit="return confirm('Hapus produk ini?')">
@@ -76,7 +76,7 @@
         <?php endif; ?>
         <div>
           <div class="pname"><?= e($produk['nama']) ?></div>
-          <div class="pprice"><?= (int) $produk['harga_mulai'] > 0 ? rupiah((int) $produk['harga_mulai']) : '-' ?></div>
+          <div class="pprice"><?= e($produk['harga_label'] ?: ((int) $produk['harga_mulai'] > 0 ? rupiah((int) $produk['harga_mulai']) : '-')) ?></div>
         </div>
       </div>
       <div class="pacts">

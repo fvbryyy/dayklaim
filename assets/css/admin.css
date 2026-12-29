@@ -1230,5 +1230,87 @@ body {
 }
 .prod2, .why2, .gal2, .prodsec, .faq2, .cara2 {
   padding-top: 72px;
+<<<<<<< HEAD
 
 .fld-label { display: block; font-weight: 700; margin-bottom: 8px; }
+=======
+}
+
+/* ===== Mobile: sidebar seperti navbar beranda (hamburger + menu turun) ===== */
+.btn-menu-admin { display: none; }
+@media (max-width: 768px) {
+  .side {
+    position: relative;
+    padding: 12px 16px;
+    border-bottom: 3px solid var(--merah);
+    z-index: 30;
+  }
+  .side .slogo {
+    padding: 0;
+    border-bottom: 0;
+    min-height: 32px;
+  }
+  .side .slogo img { height: 32px; }
+  .side .slogo .stag { margin-top: 0; font-size: 11px; }
+  .btn-menu-admin {
+    display: block;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 4px 8px;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .smenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+    padding: 10px 20px 18px;
+    flex-direction: column;
+    gap: 4px;
+    background: #0a0a0a;
+    overflow: visible;
+    z-index: 40;
+  }
+  .smenu.buka { display: flex; }
+  .smenu a {
+    padding: 12px 4px;
+    border-radius: 0;
+    color: rgba(255,255,255,.88);
+    font-family: var(--font-subjudul);
+    font-weight: 700;
+    font-size: 17px;
+    white-space: normal;
+  }
+  .smenu a:hover,
+  .smenu a:focus-visible { color: #fff; background: transparent; }
+  .smenu a.on { background: transparent; color: #fff; }
+  .smenu a.out { margin-top: 0; color: rgba(255,255,255,.88); }
+  .smenu a.out:hover { color: #fff; }
+}
+
+/* Pratinjau foto terpilih di area upload */
+.drop .pratinjau-foto {
+  display: block;
+  max-width: 240px;
+  max-height: 170px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 auto 12px;
+}
+.drop.ada-foto {
+  border-color: var(--merah, #C62828);
+  padding: 20px;
+}
+>>>>>>> origin/edited-ver1
