@@ -4697,3 +4697,9 @@ body {
   .pcard .pesan { padding: 9px 14px; font-size: 14px; min-height: 38px; flex-shrink: 0; }
   .pcard .bd strong { font-size: 12.5px !important; }
 }
+
+/* Tombol Pesan lebih rapi: pil ramping sejajar harga */
+.pcard .pesan { border-radius: 999px; padding: 10px 22px; min-height: 40px; font-size: 15px; }
+@media (max-width: 768px) {
+  .pcard .pesan { padding: 8px 16px; min-height: 36px; font-size: 14px; }
+}
