@@ -24,6 +24,32 @@ try {
     $pesanan = null;
 }
 
+
+// --- Proses ubah status & pembayaran ---
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pesanan) {
+    csrfCek();
+    $statusBaru = $_POST['status'] ?? $pesanan['status'];
+    $statusBoleh = ['baru', 'dikonfirmasi', 'diproduksi', 'selesai', 'diambil'];
+    if (!in_array($statusBaru, $statusBoleh, true)) $statusBaru = $pesanan['status'];
+    $total = max(0, (int) ($_POST['total_harga'] ?? $pesanan['total_harga']));
+    $dp = max(0, (int) ($_POST['uang_muka'] ?? $pesanan['uang_muka']));
+    $alamat = trim($_POST['alamat'] ?? $pesanan['alamat']);
+    db()->prepare(
+        'UPDATE pesanan SET status = :status, total_harga = :total, uang_muka = :dp,
+                sisa_bayar = :sisa, alamat = :alamat WHERE id = :id'
+    )->execute([
+        'status' => $statusBaru, 'total' => $total, 'dp' => $dp,
+        'sisa' => max(0, $total - $dp), 'alamat' => $alamat, 'id' => $id,
+    ]);
+    if ($statusBaru !== $pesanan['status']) {
+        db()->prepare(
+            'INSERT INTO riwayat_status (pesanan_id, status, keterangan) VALUES (:id, :status, :ket)'
+        )->execute(['id' => $id, 'status' => $statusBaru, 'ket' => 'Diubah admin']);
+    }
+    header('Location: ' . BASE_URL . '/admin/pesanan-detail.php?id=' . $id);
+    exit;
+}
+
 $judulHalaman = 'Detail Pesanan';
 $menuAktif = 'pesanan';
 require __DIR__ . '/../templates/admin-header.php';
@@ -119,7 +145,34 @@ require __DIR__ . '/../templates/admin-header.php';
     <div class="dl"><div class="d"><?= rupiah((int) $pesanan['sisa_bayar']) ?></div></div>
     <span class="pill <?= $kelasBayar ?>"><?= e($labelBayar) ?></span>
   </div>
-  <?php // TODO Slot C: form catat pembayaran + ubah status di sini (wajib csrfCek). ?>
+
+  <form method="post" action="<?= BASE_URL ?>/admin/pesanan-detail.php?id=<?= (int) $pesanan['id'] ?>" style="margin-top:24px">
+    <?= csrfField() ?>
+    <div class="fgrid">
+      <div class="fld">
+        <label for="status">Status Pesanan</label>
+        <select id="status" name="status">
+          <?php foreach (['baru', 'dikonfirmasi', 'diproduksi', 'selesai', 'diambil'] as $st): ?>
+          <option value="<?= $st ?>"<?= $pesanan['status'] === $st ? ' selected' : '' ?>><?= e(labelStatus($st)) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="alamat">Alamat Pelanggan</label>
+        <input type="text" id="alamat" name="alamat" value="<?= e($pesanan['alamat'] ?? '') ?>" placeholder="Diisi saat konfirmasi WhatsApp">
+      </div>
+      <div class="fld">
+        <label for="total_harga">Total Harga (Rp)</label>
+        <input type="number" id="total_harga" name="total_harga" min="0" value="<?= (int) $pesanan['total_harga'] ?>">
+      </div>
+      <div class="fld">
+        <label for="uang_muka">DP Dibayar (Rp)</label>
+        <input type="number" id="uang_muka" name="uang_muka" min="0" value="<?= (int) $pesanan['uang_muka'] ?>">
+      </div>
+    </div>
+    <button type="submit" class="btn-big">SIMPAN PERUBAHAN</button>
+  </form>
+
 </div>
 
 <!-- ===== Aksi: e-nota & WhatsApp pelanggan ===== -->

@@ -20,6 +20,23 @@ require_once __DIR__ . '/../app/auth.php';
 // PILIHAN_BAHAN di app/functions.php. Khusus halaman ini: sumber pesanan.
 $pilihanSumber = ['WhatsApp', 'Telepon', 'Datang Langsung'];
 
+
+// --- Proses simpan input manual ---
+$pesananBaru = null;
+$errorForm = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrfCek();
+    [$dataForm, $errorForm] = validasiPesanan($_POST);
+    if (!$errorForm) {
+        try {
+            $fileDesain = unggahFile($_FILES['desain'] ?? [], ['jpg', 'jpeg', 'png', 'pdf']);
+            $pesananBaru = simpanPesanan($dataForm, 'manual', $fileDesain, max(0, (int) ($_POST['uang_muka'] ?? 0)));
+        } catch (RuntimeException | PDOException $e) {
+            $errorForm[] = $e instanceof RuntimeException ? $e->getMessage() : 'Pesanan gagal disimpan, coba lagi.';
+        }
+    }
+}
+
 $judulHalaman = 'Input Pesanan Manual';
 $menuAktif = 'input-manual';
 require __DIR__ . '/../templates/admin-header.php';
@@ -33,8 +50,24 @@ require __DIR__ . '/../templates/admin-header.php';
   </div>
 </div>
 
+
+<?php if ($pesananBaru): ?>
+<div class="card" style="padding:36px 40px;text-align:center">
+  <h3>Pesanan tersimpan</h3>
+  <p><?= e(noPesanan($pesananBaru)) ?> &middot; <?= e($pesananBaru['nama_pelanggan']) ?></p>
+  <p>Kirim tautan e-nota ini ke pelanggan:</p>
+  <p style="word-break:break-all"><a href="<?= e(tautanNota($pesananBaru)) ?>"><?= e(tautanNota($pesananBaru)) ?></a></p>
+  <p><a class="btn-red" target="_blank" rel="noopener"
+        href="<?= e(tautanWa($pesananBaru['no_whatsapp'], 'Halo ' . $pesananBaru['nama_pelanggan'] . ', pesanan Anda di Dayklaim sudah tercatat. Cek e-nota: ' . tautanNota($pesananBaru))) ?>">KIRIM VIA WHATSAPP</a></p>
+</div>
+<?php else: ?>
 <!-- ===== Form input manual ===== -->
 <div class="card" style="padding:36px 40px">
+  <?php if ($errorForm): ?>
+    <div class="dpnote" style="border-color:#E30016">
+      <?php foreach ($errorForm as $err): ?><div><?= e($err) ?></div><?php endforeach; ?>
+    </div>
+    <?php endif; ?>
   <form method="post" action="<?= BASE_URL ?>/admin/pesanan-tambah.php" enctype="multipart/form-data">
     <?= csrfField() ?>
     <div class="fgrid">
@@ -61,5 +94,7 @@ require __DIR__ . '/../templates/admin-header.php';
     <button type="submit" class="btn-big">SIMPAN PESANAN</button>
   </form>
 </div>
+
+<?php endif; ?>
 
 <?php require __DIR__ . '/../templates/admin-footer.php'; ?>
