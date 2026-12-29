@@ -1230,10 +1230,9 @@ body {
 }
 .prod2, .why2, .gal2, .prodsec, .faq2, .cara2 {
   padding-top: 72px;
-<<<<<<< HEAD
+}
 
 .fld-label { display: block; font-weight: 700; margin-bottom: 8px; }
-=======
 }
 
 /* ===== Mobile: sidebar seperti navbar beranda (hamburger + menu turun) ===== */
@@ -1313,4 +1312,3 @@ body {
   border-color: var(--merah, #C62828);
   padding: 20px;
 }
->>>>>>> origin/edited-ver1

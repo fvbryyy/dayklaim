@@ -1,17 +1,8 @@
 <?php
 // ============================================================
-<<<<<<< HEAD
-// Halaman Kelola Produk & Galeri (admin)
-// Satu halaman sesuai desain v21: tabel produk di atas,
-// grid galeri di bawah. Menu sidebar "Galeri" membuka
-// admin/galeri.php yang menampilkan bagian galerinya saja.
-=======
-// Halaman Kelola Produk (admin) — Slot D
+// Halaman Kelola Produk (admin)
 // Kelola galeri ada di halaman tersendiri: admin/galeri.php.
-// TODO Slot D: CRUD produk + unggah foto (validasi ekstensi
-// dan ukuran, simpan ke assets/uploads/). Lihat KEAMANAN.md.
 // ============================================================
->>>>>>> origin/edited-ver1
 require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/functions.php';
 require_once __DIR__ . '/../app/auth.php';
