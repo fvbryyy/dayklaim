@@ -72,9 +72,9 @@ require __DIR__ . '/templates/header.php';
         <p class="desc"><?= e($produk['deskripsi'] ?: 'Harga menyesuaikan bahan & jumlah.') ?></p>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px">
           <?php if ((int) $produk['harga_mulai'] > 0): ?>
-          <strong style="font-size:17px;white-space:nowrap;line-height:1"><?= rupiah((int) $produk['harga_mulai']) ?></strong>
+          <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= rupiah((int) $produk['harga_mulai']) ?></strong>
           <?php elseif (isset(HARGA_PRODUK[$produk['nama']])): ?>
-          <strong style="font-size:17px;white-space:nowrap;line-height:1"><?= e(HARGA_PRODUK[$produk['nama']]) ?></strong>
+          <strong style="font-size:15px;white-space:nowrap;line-height:1"><?= e(HARGA_PRODUK[$produk['nama']]) ?></strong>
           <?php else: ?>
           <span></span>
           <?php endif; ?>
