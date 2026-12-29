@@ -184,10 +184,6 @@ require __DIR__ . '/templates/header.php';
 </section>
 
 
-<!-- ===== Foto produksi besar ===== -->
-<section class="foto-besar">
-  <img src="<?= BASE_URL ?>/assets/img/produksi/produksi-3.webp" alt="Produksi Dayklaim">
-</section>
 
 <!-- ===== FAQ ===== -->
 <section class="faq2" id="faq">
