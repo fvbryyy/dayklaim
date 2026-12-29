@@ -4690,3 +4690,10 @@ body {
   .pcard .pesan { padding: 10px 18px; }
   .pcard .bd strong { font-size: 13px !important; }
 }
+
+/* Mobile: harga dan tombol Pesan muat satu baris */
+@media (max-width: 768px) {
+  .pcard .bd > div { gap: 8px !important; }
+  .pcard .pesan { padding: 9px 14px; font-size: 14px; min-height: 38px; flex-shrink: 0; }
+  .pcard .bd strong { font-size: 12.5px !important; }
+}
