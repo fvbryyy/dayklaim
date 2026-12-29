@@ -4703,3 +4703,10 @@ body {
 @media (max-width: 768px) {
   .pcard .pesan { padding: 8px 16px; min-height: 36px; font-size: 14px; }
 }
+
+/* Kartu produk mobile rapi: isi tidak nabrak tepi */
+@media (max-width: 768px) {
+  .pcard .bd { padding: 16px; overflow: visible; }
+  .pcard .bd > div { width: 100%; box-sizing: border-box; }
+  .pcard .pesan { margin-top: 0; }
+}
