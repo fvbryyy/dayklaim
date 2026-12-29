@@ -189,3 +189,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!tombol || !menu) return;
   tombol.addEventListener('click', () => menu.classList.toggle('buka'));
 });
+
+// Area upload: tampilkan nama file setelah dipilih
+document.querySelectorAll('.drop input[type="file"]').forEach(function (input) {
+  input.addEventListener('change', function () {
+    var label = input.closest('.drop');
+    var judul = label.querySelector('b');
+    if (input.files.length && judul) {
+      judul.textContent = input.files[0].name;
+    }
+  });
+});
