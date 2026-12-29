@@ -145,7 +145,11 @@ function pillBayar(array $pesanan): array
         return ['Lunas', 'dark'];
     }
     if ((int) $pesanan['uang_muka'] > 0) {
-        return ['DP 50%', 'line'];
+        if ((int) $pesanan['total_harga'] > 0) {
+            $persen = (int) round($pesanan['uang_muka'] / $pesanan['total_harga'] * 100);
+            return ['DP ' . $persen . '%', 'line'];
+        }
+        return ['DP Masuk', 'line'];
     }
     return ['Belum Bayar', 'line'];
 }
