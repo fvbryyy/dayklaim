@@ -34,20 +34,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'kategori' => trim($_POST['kategori'] ?? ''),
                 'bahan' => trim($_POST['bahan'] ?? ''),
                 'deskripsi' => trim($_POST['deskripsi'] ?? ''),
-                'harga' => max(0, (int) ($_POST['harga_mulai'] ?? 0)),
+                'harga_label' => substr(trim($_POST['harga_label'] ?? ''), 0, 50),
             ];
             if ($data['nama'] !== '') {
                 if ($id > 0) {
                     $sql = 'UPDATE produk SET nama=:nama, kategori=:kategori, bahan=:bahan,
-                            deskripsi=:deskripsi, harga_mulai=:harga'
+                            deskripsi=:deskripsi, harga_label=:harga_label'
                          . ($foto !== '' ? ', foto=:foto' : '') . ' WHERE id=:id';
                     $param = $data + ['id' => $id];
                     if ($foto !== '') $param['foto'] = $foto;
                     db()->prepare($sql)->execute($param);
                 } else {
                     db()->prepare(
-                        'INSERT INTO produk (nama, kategori, bahan, deskripsi, harga_mulai, foto)
-                         VALUES (:nama, :kategori, :bahan, :deskripsi, :harga, :foto)'
+                        'INSERT INTO produk (nama, kategori, bahan, deskripsi, harga_label, foto)
+                         VALUES (:nama, :kategori, :bahan, :deskripsi, :harga_label, :foto)'
                     )->execute($data + ['foto' => $foto]);
                 }
             }

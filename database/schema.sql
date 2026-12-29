@@ -20,6 +20,7 @@ CREATE TABLE produk (
   bahan VARCHAR(100) DEFAULT '',
   deskripsi TEXT,
   harga_mulai INT DEFAULT 0,
+  harga_label VARCHAR(50) DEFAULT '',
   foto VARCHAR(255) DEFAULT '',
   status_aktif TINYINT(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB;
